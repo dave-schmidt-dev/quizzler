@@ -599,7 +599,7 @@ def main(argv: list[str]) -> int:
                     help="Retired and rejected. Use hybrid_verify with a registered "
                     "verifier profile.")
     ap.add_argument("--model", default=None,
-                    help="Model for the Layer-C critic. Defaults to claude-sonnet-5 "
+                    help="Model for the Layer-C critic. Defaults to claude-sonnet-5-5 "
                     "for --provider claude, otherwise the provider's own "
                     "default. Hybrid supplies the approved profile model.")
     ap.add_argument("--variant", default=None,
@@ -640,7 +640,7 @@ def main(argv: list[str]) -> int:
     # so `--provider opencode` doesn't inherit a Claude model id.
     model = args.model
     if model is None and args.provider == factcheck_pack.DEFAULT_PROVIDER:
-        model = "claude-sonnet-5"
+        model = "claude-sonnet-5-5"
     if args.panel:
         print("error: --panel certification route is retired; use "
               "hybrid_verify.py with a registered verifier profile",

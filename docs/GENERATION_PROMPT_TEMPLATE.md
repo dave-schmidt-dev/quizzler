@@ -168,7 +168,7 @@ python3 scripts/hybrid_verify.py path/to/new-pack.json --certify-campaign .logs/
 ```
 
 `hybrid_verify` live reviewer runs are discovery evidence only. The configured
-high-capability verifier (Codex GPT-5.6 Terra at `high` by default) supplies the
+high-capability verifier (Codex GPT-6.1 Terra at `high` by default) supplies the
 full census, while DeepSeek is advisory. Only the completed campaign's
 `--certify-campaign` route writes the stamp; it makes no fresh reviewer call. A genuine critic false-positive may be dismissed
 with a reviewed `factcheck_waivers` entry — `{"qid": "...", "reason": "..."}`,

@@ -78,7 +78,7 @@ DEFAULT_PROVIDER = "claude"
 # Only meaningful for DEFAULT_PROVIDER. --model is resolved per provider so that
 # `--provider opencode` does not inherit a Claude model id; each provider's own
 # ProviderSpec.default_model covers the rest.
-DEFAULT_CLAUDE_MODEL = "claude-sonnet-5"
+DEFAULT_CLAUDE_MODEL = "claude-sonnet-5-5"
 
 # Fields handed to the critic — everything it needs to judge correctness, nothing
 # it doesn't (diagram SVG, tags, etc. are dropped to keep the prompt lean).

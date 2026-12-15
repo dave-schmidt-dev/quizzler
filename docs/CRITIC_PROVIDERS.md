@@ -39,7 +39,7 @@ regression test that locks the merge behavior in is
 
 | name | transport | key | default model |
 |---|---|---|---|
-| `claude` | `claude` CLI subprocess | handled by the CLI | `claude-sonnet-5` |
+| `claude` | `claude` CLI subprocess | handled by the CLI | `claude-sonnet-5-5` |
 | `codex` | `codex exec` read-only ephemeral subprocess | handled by the CLI | `gpt-6.1-terra` |
 | `opencode` | `opencode` CLI subprocess | held by opencode itself | `deepseek-v4-flash-free` |
 | `openai-compatible` | `QUIZZLER_OPENAI_BASE_URL` | `QUIZZLER_OPENAI_API_KEY` | none — pass `--model` |
@@ -69,7 +69,7 @@ discovery run is a census by the configured high-capability verifier over the
 frozen snapshot. The roster-resolved advisory route, selected from the OpenCode Go
 standard-tier roster, is advisory evidence: retain its findings and operational status, but do not make it a
 stamp gate. The route is resolved at runtime, not pinned in Quizzler. The
-current verifier default is Codex GPT-5.6 Terra at `high`; Claude remains an
+current verifier default is Codex GPT-6.1 Terra at `high`; Claude remains an
 explicit alternative when available. Operational
 errors may be retried only against the unchanged snapshot. If the pack itself
 cannot be loaded, no critic is invoked.
