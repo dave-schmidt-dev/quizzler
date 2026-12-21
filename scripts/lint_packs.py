@@ -2,7 +2,7 @@
 """Layer A pack-quality linter — deterministic rules, no external deps.
 
 Implements rules L1-L3, L7-L10, L12-L17, L20-L30 from the QA-pipeline plan
-at ~/Documents/Projects/.plans/quizzler/2026-05-28-question-quality-gates.md
+at ~/Developer/Projects/.plans/quizzler/2026-05-28-question-quality-gates.md
 and the 2026-06-29 pack-QA audit candidates in TASKS.md (Tasks 14-21). L23
 codifies the FULL-TOPIC-COVERAGE standard via the optional top-level
 `coverage_blueprint` field. L24 (Task A.6) activates the previously-dormant
