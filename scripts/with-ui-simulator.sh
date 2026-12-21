@@ -20,7 +20,7 @@ shift
 }
 
 # shellcheck source=/dev/null
-source "/Users/dave/Documents/Projects/apple_developer/release_tools/templates/simctl_gate_lib.sh"
+source "/Users/dave/Developer/Projects/apple_developer/release_tools/templates/simctl_gate_lib.sh"
 # shellcheck source=/dev/null
 source "$ROOT/app/scripts/simulator_lifecycle.sh"
 quizzler_simulator_lifecycle_init
