@@ -27,7 +27,7 @@ class DeployTestFlightCommandTests(unittest.TestCase):
         self.assertEqual(denied.returncode, 64)
         self.assertIn("explicit --attended invocation is required", denied.stderr)
         self.assertEqual(denied.stdout, "")
-        self.assertIn('"${HOME:?}/Documents/Projects/bws/bws-secret-exec.py"', command.read_text(encoding="utf-8"))
+        self.assertIn('"${HOME:?}/Developer/Projects/bws/bws-secret-exec.py"', command.read_text(encoding="utf-8"))
         self.assertIn("quizzler-testflight-upload -- --attended", command.read_text(encoding="utf-8"))
         self.assertIn('CENTRAL_ROOT="$ROOT/../apple_developer"', command.read_text(encoding="utf-8"))
 
@@ -47,7 +47,7 @@ class DeployTestFlightCommandTests(unittest.TestCase):
     def test_unmarked_entry_uses_only_the_fixed_bws_consumer(self) -> None:
         command = ROOT / "app" / "deploy-testflight"
         source = command.read_text(encoding="utf-8")
-        self.assertIn('exec /opt/homebrew/bin/python3 "${HOME:?}/Documents/Projects/bws/bws-secret-exec.py"', source)
+        self.assertIn('exec /opt/homebrew/bin/python3 "${HOME:?}/Developer/Projects/bws/bws-secret-exec.py"', source)
         self.assertIn('quizzler-testflight-upload -- --attended', source)
         self.assertNotIn('exec bws-secret-exec ', source)
 

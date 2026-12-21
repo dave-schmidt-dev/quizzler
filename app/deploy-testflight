@@ -7,7 +7,7 @@ set -euo pipefail
 }
 
 if [[ "${QUIZZLER_TESTFLIGHT_BWS_CONSUMER:-}" != "quizzler-testflight-upload" ]]; then
-  exec /opt/homebrew/bin/python3 "${HOME:?}/Documents/Projects/bws/bws-secret-exec.py" \
+  exec /opt/homebrew/bin/python3 "${HOME:?}/Developer/Projects/bws/bws-secret-exec.py" \
     quizzler-testflight-upload -- --attended
 fi
 
