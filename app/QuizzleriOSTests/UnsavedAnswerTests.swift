@@ -51,7 +51,7 @@ final class UnsavedAnswerTests: XCTestCase {
     }
 
     func testAnUpdateAfterAFailedReadCountsTheAnswerOnce() async throws {
-        let repository = SlowReadbackRepository(hold: nil, syncMode: .cloudKit)
+        let repository = SlowReadbackRepository(failures: 1, syncMode: .cloudKit)
         let model = try await readyModel(repository)
         await repository.base.waitForSnapshotStream()
         model.recordAndSave(answer(0))
@@ -60,12 +60,13 @@ final class UnsavedAnswerTests: XCTestCase {
         var published = AggregateSnapshot()
         published.answered = 1
         await repository.base.emitRemote(published)
-        try await settle(model) { $0.unsavedAnswers.isEmpty }
+        try await settle(model) { $0.persistenceState == .synced }
+        XCTAssertTrue(model.unsavedAnswers.isEmpty)
         XCTAssertEqual(model.answered, 1)
     }
 
     func testAFailedReadKeepsTheCountAndDoesNotSaveAgain() async throws {
-        let repository = SlowReadbackRepository(hold: nil)
+        let repository = SlowReadbackRepository(failures: 1)
         let model = try await readyModel(repository)
         model.recordAndSave(answer(0))
         try await settle(model) { $0.persistenceState == .saveFailed }
@@ -82,7 +83,7 @@ final class UnsavedAnswerTests: XCTestCase {
 
     func testAnAnswerGivenDuringAFailedReadIsStillSaved() async throws {
         let hold = MaximumLevelChangeGate()
-        let repository = SlowReadbackRepository(hold: hold, failsAfterHold: true)
+        let repository = SlowReadbackRepository(hold: hold, failures: 1)
         let model = try await readyModel(repository)
         model.recordAndSave(answer(0))
         await hold.waitUntilPaused()
@@ -92,6 +93,40 @@ final class UnsavedAnswerTests: XCTestCase {
         XCTAssertEqual(model.answered, 2)
         let saves = await repository.savedAnswers
         XCTAssertEqual(saves.map { $0.map(\.identity) }, [[answer(0).identity], [answer(1).identity]])
+    }
+
+    func testAnAnswerGivenDuringARetriedReadThatFailsAgainIsStillSaved() async throws {
+        let hold = MaximumLevelChangeGate()
+        let repository = SlowReadbackRepository(hold: hold, failures: 2)
+        let model = try await readyModel(repository)
+        await hold.release()
+        model.recordAndSave(answer(0))
+        try await settle(model) { $0.persistenceState == .saveFailed }
+        // The save starts on the main actor, so this answer lands during it.
+        model.saveCurrentSession()
+        model.recordAndSave(answer(1))
+        try await settle(model) { $0.persistenceState == .local }
+        XCTAssertEqual(model.answered, 2)
+        let saves = await repository.savedAnswers
+        XCTAssertEqual(saves.map(\.count), [1, 1])
+    }
+
+    func testAnAnswerGivenDuringALevelChangeIsSavedAfterIt() async throws {
+        let gate = MaximumLevelChangeGate()
+        let repository = ControlledProgressRepository(maximumLevelChangeGate: gate)
+        let model = LaunchpadProgressModel(repository: repository, diagnostics: nil)
+        model.load()
+        try await settle(model) { $0.isReadyForStudy }
+        model.setMaximumLeitnerLevel(3)
+        await gate.waitUntilPaused()
+        model.recordAndSave(answer(0))
+        XCTAssertEqual(model.answered, 1)
+        await gate.release()
+        try await settle(model) { $0.unsavedAnswers.isEmpty && $0.persistenceState == .local }
+        XCTAssertEqual(model.answered, 1)
+        XCTAssertEqual(model.maximumLeitnerLevel, 3)
+        let saves = await repository.saveCallCount()
+        XCTAssertEqual(saves, 1)
     }
 
     private func readyModel(_ repository: SlowReadbackRepository) async throws -> LaunchpadProgressModel {
@@ -112,19 +147,18 @@ final class UnsavedAnswerTests: XCTestCase {
 }
 
 /// Reads normally until the first save lands. The next read then waits on
-/// `hold`, fails, or both.
+/// `hold`, and the next `failures` reads fail.
 private actor SlowReadbackRepository: LaunchpadProgressRepository {
     nonisolated let syncMode: LaunchpadSyncMode
     let base: ControlledProgressRepository
     private(set) var savedAnswers: [[SessionAnswer]] = []
     private let hold: MaximumLevelChangeGate?
-    private let fails: Bool
-    private var disturbed = false
+    private var failures: Int
 
-    init(hold: MaximumLevelChangeGate?, failsAfterHold: Bool = false, syncMode: LaunchpadSyncMode = .local) {
+    init(hold: MaximumLevelChangeGate? = nil, failures: Int = 0, syncMode: LaunchpadSyncMode = .local) {
         self.hold = hold
         self.syncMode = syncMode
-        fails = hold == nil || failsAfterHold
+        self.failures = failures
         base = ControlledProgressRepository(syncMode: syncMode)
     }
 
@@ -134,10 +168,12 @@ private actor SlowReadbackRepository: LaunchpadProgressRepository {
     }
 
     func snapshot() async throws -> ProgressEnvelope {
-        if !savedAnswers.isEmpty, !disturbed {
-            disturbed = true
+        if !savedAnswers.isEmpty {
             await hold?.pause()
-            if fails { throw ProgressRepositoryError.failed("test readback failure") }
+            if failures > 0 {
+                failures -= 1
+                throw ProgressRepositoryError.failed("test readback failure")
+            }
         }
         return try await base.snapshot()
     }

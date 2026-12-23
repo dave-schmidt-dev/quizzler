@@ -68,6 +68,7 @@ final class LaunchpadProgressModel: ObservableObject {
     /// How many of the first `unsavedAnswers` are saved but not yet read back.
     private var savedAnswerCount = 0
     private var heldEnvelope: ProgressEnvelope?
+    private var streamedUpdateCount = 0
     private var maximumLevelChangeIsInFlight = false
     private var progressStreamTask: Task<Void, Never>?
     private var syncStatusStreamTask: Task<Void, Never>?
@@ -258,14 +259,14 @@ final class LaunchpadProgressModel: ObservableObject {
                 apply(updated)
                 if repository.syncMode == .cloudKit {
                     try await repository.synchronize()
-                    apply(try await repository.snapshot())
+                    apply(try await latestSnapshot())
                     persistenceState = .synced
                 } else {
-                    apply(try await repository.snapshot())
+                    apply(try await latestSnapshot())
                     persistenceState = .local
                 }
             } catch {
-                if let localSnapshot = try? await repository.snapshot() {
+                if let localSnapshot = try? await latestSnapshot() {
                     apply(localSnapshot)
                 }
                 if let cloudError = error as? CloudProgressRepositoryError,
@@ -282,7 +283,12 @@ final class LaunchpadProgressModel: ObservableObject {
             }
             maximumLevelChangeIsInFlight = false
             isApplyingMaximumLevelChange = false
-            drainPendingMaximumLevelChange()
+            if unsavedAnswers.isEmpty {
+                drainPendingMaximumLevelChange()
+            } else {
+                // Answers given during the change waited for it.
+                persistNextBatch()
+            }
         }
     }
 
@@ -301,7 +307,7 @@ final class LaunchpadProgressModel: ObservableObject {
     /// includes them. Between the two they stay in `unsavedAnswers`, marked by
     /// `savedAnswerCount`, so every answer is counted once and saved once.
     private func persistNextBatch() {
-        guard !saveIsInFlight, !syncIsInFlight, !unsavedAnswers.isEmpty else { return }
+        guard !saveIsInFlight, !syncIsInFlight, !maximumLevelChangeIsInFlight, !unsavedAnswers.isEmpty else { return }
         let alreadySaved = savedAnswerCount
         // Empty when an earlier save worked but reading it back did not.
         let batch = Array(unsavedAnswers.dropFirst(alreadySaved))
@@ -314,13 +320,9 @@ final class LaunchpadProgressModel: ObservableObject {
                     _ = try await repository.save(SessionDetail(answers: batch))
                     savedAnswerCount += batch.count
                 }
-                // Read again if another device's progress arrived meanwhile.
-                var latest: ProgressEnvelope
-                repeat {
-                    heldEnvelope = nil
-                    latest = try await repository.snapshot()
-                } while heldEnvelope != nil
+                let latest = try await latestSnapshot()
                 saveIsInFlight = false
+                heldEnvelope = nil
                 apply(latest)
                 if !unsavedAnswers.isEmpty {
                     persistNextBatch()
@@ -331,20 +333,20 @@ final class LaunchpadProgressModel: ObservableObject {
                     drainPendingMaximumLevelChange()
                 }
             } catch {
-                finishFailedSave(newlySaved: savedAnswerCount > alreadySaved)
+                finishFailedSave(onlyReadFailed: batch.isEmpty || savedAnswerCount > alreadySaved)
             }
         }
     }
 
-    private func finishFailedSave(newlySaved: Bool) {
+    private func finishFailedSave(onlyReadFailed: Bool) {
         saveIsInFlight = false
         let held = heldEnvelope
         heldEnvelope = nil
         // With saved answers waiting, `held` may or may not include them, so
         // leave the counts alone until a read settles it.
         if savedAnswerCount == 0, let held { apply(held) }
-        if newlySaved, unsavedAnswers.count > savedAnswerCount {
-            // Only the read failed. Answers given since still need saving.
+        if onlyReadFailed, unsavedAnswers.count > savedAnswerCount {
+            // Answers given since still need saving.
             persistNextBatch()
             return
         }
@@ -353,7 +355,7 @@ final class LaunchpadProgressModel: ObservableObject {
     }
 
     private func refreshCloudProgress() {
-        guard repository.syncMode == .cloudKit, !saveIsInFlight else { return }
+        guard repository.syncMode == .cloudKit, !saveIsInFlight, !maximumLevelChangeIsInFlight else { return }
         startSynchronization()
     }
 
@@ -364,11 +366,11 @@ final class LaunchpadProgressModel: ObservableObject {
         Task {
             do {
                 try await repository.synchronize()
-                var authoritativeSnapshot = try await repository.snapshot()
+                var authoritativeSnapshot = try await latestSnapshot()
                 if authoritativeSnapshot.schemaVersion == 1 {
                     _ = try await repository.setMaximumLeitnerLevel(LeitnerSchedule.defaultMaximumLevel)
                     try await repository.synchronize()
-                    authoritativeSnapshot = try await repository.snapshot()
+                    authoritativeSnapshot = try await latestSnapshot()
                 }
                 guard authoritativeSnapshot.schemaVersion == ProgressEnvelope.currentSchemaVersion else {
                     throw ProgressRepositoryError.corruptState
@@ -402,6 +404,24 @@ final class LaunchpadProgressModel: ObservableObject {
         }
     }
 
+    /// Reads progress again when a streamed update arrived during the read, so
+    /// an older read never replaces a newer update.
+    private func latestSnapshot() async throws -> ProgressEnvelope {
+        while true {
+            let updatesBefore = streamedUpdateCount
+            let snapshot = try await repository.snapshot()
+            if streamedUpdateCount == updatesBefore { return snapshot }
+        }
+    }
+
+    private func applyStreamed(_ envelope: ProgressEnvelope) {
+        streamedUpdateCount += 1
+        let wasWaitingForRead = savedAnswerCount > 0
+        apply(envelope)
+        // The update stood in for the read that failed, so carry on from there.
+        if wasWaitingForRead, unsavedAnswers.isEmpty { refreshCloudProgress() }
+    }
+
     /// Shows `envelope`, which already includes every answer saved so far. One
     /// that arrives during a save is held, since it may or may not include the
     /// answers being saved; the save's own read then replaces it.
@@ -427,7 +447,7 @@ final class LaunchpadProgressModel: ObservableObject {
             let stream = await repository.progressSnapshots()
             for await envelope in stream {
                 guard !Task.isCancelled else { return }
-                self?.apply(envelope)
+                self?.applyStreamed(envelope)
             }
         }
     }
