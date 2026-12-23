@@ -102,6 +102,7 @@ extension LaunchpadView {
         let plan = StudySessionPlan.build(
             request: request,
             envelope: progress.envelope,
+            pending: progress.unsavedAnswers,
             catalog: catalogMap,
             packOrder: questions.map(\.identity),
             resumeIndex: resumeIndex(count: questions.count),

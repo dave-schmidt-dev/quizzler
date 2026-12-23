@@ -12,9 +12,12 @@ public struct StudySessionPlan: Equatable, Sendable {
 }
 
 public extension StudySessionPlan {
+    /// - Parameter pending: Answers not yet in `envelope`, so a question missed
+    ///   a moment ago can be retried.
     static func build(
         request: SelectionRequest,
         envelope: ProgressEnvelope?,
+        pending: [SessionAnswer] = [],
         catalog: [QuestionIdentity: Question],
         packOrder: [QuestionIdentity],
         resumeIndex: Int = 0,
@@ -42,6 +45,7 @@ public extension StudySessionPlan {
             return buildRetryMissed(
                 request: request,
                 envelope: envelope,
+                pending: pending,
                 catalog: catalog,
                 excluding: excluding
             )
@@ -127,6 +131,7 @@ private extension StudySessionPlan {
     static func buildRetryMissed(
         request: SelectionRequest,
         envelope: ProgressEnvelope?,
+        pending: [SessionAnswer],
         catalog: [QuestionIdentity: Question],
         excluding: Set<QuestionIdentity>
     ) -> StudySessionPlan {
@@ -135,6 +140,7 @@ private extension StudySessionPlan {
             : catalog.filter { !excluding.contains($0.key) }
         let questions = StudyInsights.missedQueue(
             envelope: envelope,
+            pending: pending,
             catalog: effectiveCatalog,
             limit: request.limit
         )

@@ -410,6 +410,26 @@ final class StudyInsightsTests: XCTestCase {
         XCTAssertEqual(insights.recentMisses, [id2])
     }
 
+    func testAnswersBeingSavedAreTheNewestEvidenceOfAMiss() throws {
+        let ids = [identity(for: "q1"), identity(for: "q2")]
+        let catalog = [ids[0]: makeQuestion(id: "q1"), ids[1]: makeQuestion(id: "q2")]
+        let saved = SessionDetail(
+            sessionID: "s1", completedAt: now, answers: [SessionAnswer(identity: ids[0], correct: false)]
+        )
+        let envelope = ProgressEnvelope(actorID: "test-actor", sessionDetails: [saved])
+        let pending = [SessionAnswer(identity: ids[0], correct: true), SessionAnswer(identity: ids[1], correct: false)]
+
+        let insights = StudyInsights.derive(
+            envelope: envelope, catalog: catalog, pending: pending, now: now, calendar: calendar
+        )
+        XCTAssertEqual(insights.recentMisses, [ids[1]])
+        let plan = StudySessionPlan.build(
+            request: try SelectionRequest(mode: .retryMissed, limit: 5),
+            envelope: envelope, pending: pending, catalog: catalog, packOrder: ids, now: now
+        )
+        XCTAssertEqual(plan.questions, [ids[1]], "the retry session differs from the count beside it")
+    }
+
     func testRecentMissesDeterministicTieBreakingAndCapAt50() {
         var catalog: [QuestionIdentity: Question] = [:]
         var answers: [SessionAnswer] = []

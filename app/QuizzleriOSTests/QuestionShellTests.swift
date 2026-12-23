@@ -456,7 +456,7 @@ final class QuestionShellTests: XCTestCase {
         model.saveCurrentSession()
         try await waitForProgressState(.saveFailed, in: model)
 
-        XCTAssertTrue(model.unsavedAnswers.isEmpty)
+        XCTAssertEqual(model.answered, 1)
         let saveCallsBeforeRetry = await repository.saveCallCount()
         XCTAssertEqual(saveCallsBeforeRetry, 1)
 

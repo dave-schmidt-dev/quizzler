@@ -65,6 +65,9 @@ final class LaunchpadProgressModel: ObservableObject {
     private var saveIsInFlight = false
     private var pendingMaximumLevel: Int?
     private var syncIsInFlight = false
+    /// How many of the first `unsavedAnswers` are saved but not yet read back.
+    private var savedAnswerCount = 0
+    private var heldEnvelope: ProgressEnvelope?
     private var maximumLevelChangeIsInFlight = false
     private var progressStreamTask: Task<Void, Never>?
     private var syncStatusStreamTask: Task<Void, Never>?
@@ -294,29 +297,31 @@ final class LaunchpadProgressModel: ObservableObject {
         applyMaximumLevelChange(pending)
     }
 
+    /// Saves the unsaved answers, then swaps them for the progress that now
+    /// includes them. Between the two they stay in `unsavedAnswers`, marked by
+    /// `savedAnswerCount`, so every answer is counted once and saved once.
     private func persistNextBatch() {
         guard !saveIsInFlight, !syncIsInFlight, !unsavedAnswers.isEmpty else { return }
-        let batch = Array(unsavedAnswers)
+        let alreadySaved = savedAnswerCount
+        // Empty when an earlier save worked but reading it back did not.
+        let batch = Array(unsavedAnswers.dropFirst(alreadySaved))
         saveIsInFlight = true
         persistenceState = .saving
         Task {
             do {
-                await beforeSave()
-                _ = try await repository.save(SessionDetail(answers: batch))
-                guard unsavedAnswers.count >= batch.count else {
-                    saveIsInFlight = false
-                    persistenceState = .saveFailed
-                    drainPendingMaximumLevelChange()
-                    return
+                if !batch.isEmpty {
+                    await beforeSave()
+                    _ = try await repository.save(SessionDetail(answers: batch))
+                    savedAnswerCount += batch.count
                 }
-                // Read first, then swap both in one step: an answer must never
-                // be missing from the unsaved list and saved progress at once.
-                // It is already saved, so a failed read must not requeue it.
-                let readback = try? await repository.snapshot()
-                unsavedAnswers.removeFirst(batch.count)
-                guard let readback else { throw ProgressRepositoryError.failed("saved progress could not be read back") }
-                apply(readback)
+                // Read again if another device's progress arrived meanwhile.
+                var latest: ProgressEnvelope
+                repeat {
+                    heldEnvelope = nil
+                    latest = try await repository.snapshot()
+                } while heldEnvelope != nil
                 saveIsInFlight = false
+                apply(latest)
                 if !unsavedAnswers.isEmpty {
                     persistNextBatch()
                 } else if repository.syncMode == .cloudKit {
@@ -326,11 +331,25 @@ final class LaunchpadProgressModel: ObservableObject {
                     drainPendingMaximumLevelChange()
                 }
             } catch {
-                saveIsInFlight = false
-                persistenceState = .saveFailed
-                drainPendingMaximumLevelChange()
+                finishFailedSave(newlySaved: savedAnswerCount > alreadySaved)
             }
         }
+    }
+
+    private func finishFailedSave(newlySaved: Bool) {
+        saveIsInFlight = false
+        let held = heldEnvelope
+        heldEnvelope = nil
+        // With saved answers waiting, `held` may or may not include them, so
+        // leave the counts alone until a read settles it.
+        if savedAnswerCount == 0, let held { apply(held) }
+        if newlySaved, unsavedAnswers.count > savedAnswerCount {
+            // Only the read failed. Answers given since still need saving.
+            persistNextBatch()
+            return
+        }
+        persistenceState = .saveFailed
+        drainPendingMaximumLevelChange()
     }
 
     private func refreshCloudProgress() {
@@ -383,7 +402,16 @@ final class LaunchpadProgressModel: ObservableObject {
         }
     }
 
+    /// Shows `envelope`, which already includes every answer saved so far. One
+    /// that arrives during a save is held, since it may or may not include the
+    /// answers being saved; the save's own read then replaces it.
     private func apply(_ envelope: ProgressEnvelope) {
+        guard !saveIsInFlight else {
+            heldEnvelope = envelope
+            return
+        }
+        unsavedAnswers.removeFirst(savedAnswerCount)
+        savedAnswerCount = 0
         self.envelope = envelope
         aggregate = envelope.aggregate
     }

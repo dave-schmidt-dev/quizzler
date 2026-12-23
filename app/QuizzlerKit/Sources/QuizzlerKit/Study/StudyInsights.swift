@@ -205,6 +205,7 @@ public extension StudyInsights {
 
         let recentMisses = extractRecentMisses(
             sessionDetails: envelope?.sessionDetails ?? [],
+            pending: pending,
             catalog: catalog,
             limit: 50
         )
@@ -230,6 +231,7 @@ public extension StudyInsights {
     /// Questions worth retrying, best-effort, newest evidence first.
     static func missedQueue(
         envelope: ProgressEnvelope?,
+        pending: [SessionAnswer] = [],
         catalog: [QuestionIdentity: Question],
         limit: Int
     ) -> [QuestionIdentity] {
@@ -241,6 +243,7 @@ public extension StudyInsights {
         // Tier 1 uses recent session misses; Tier 2 tops up from cumulative mastery.
         let tier1 = extractRecentMisses(
             sessionDetails: envelope?.sessionDetails ?? [],
+            pending: pending,
             catalog: catalog,
             limit: min(50, limit)
         )
@@ -288,8 +291,10 @@ public extension StudyInsights {
 }
 
 private extension StudyInsights {
+    /// `pending` answers are newer than every saved session.
     static func extractRecentMisses(
         sessionDetails: [SessionDetail],
+        pending: [SessionAnswer],
         catalog: [QuestionIdentity: Question],
         limit: Int
     ) -> [QuestionIdentity] {
@@ -306,8 +311,8 @@ private extension StudyInsights {
         var seen = Set<QuestionIdentity>()
         var misses: [QuestionIdentity] = []
 
-        for session in sortedSessions {
-            for answer in session.answers.reversed() {
+        for answers in [pending] + sortedSessions.map(\.answers) {
+            for answer in answers.reversed() {
                 guard catalog[answer.identity] != nil else { continue }
                 if seen.insert(answer.identity).inserted {
                     if !answer.correct {
