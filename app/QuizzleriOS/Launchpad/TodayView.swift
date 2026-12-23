@@ -80,9 +80,7 @@ struct TodayView: View {
                     .foregroundStyle(QuizzlerTheme.textPrimary)
                     .lineLimit(1)
                 Spacer()
-                Image(systemName: "arrow.right.circle.fill")
-                    .font(.body)
-                    .foregroundStyle(QuizzlerTheme.primaryCyan)
+                MotifIcon(glyph: .continueForward)
             }
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: 44)
@@ -197,9 +195,7 @@ struct TodayView: View {
                 Text("\(unseenCount)")
                     .font(.body.monospacedDigit())
                     .foregroundStyle(QuizzlerTheme.textMuted)
-                Image(systemName: "arrow.right.circle.fill")
-                    .font(.body)
-                    .foregroundStyle(QuizzlerTheme.primaryCyan)
+                MotifIcon(glyph: .continueForward)
             }
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: 44)
@@ -222,9 +218,7 @@ struct TodayView: View {
                 Text(missedBatchCount == missedCount ? "\(missedCount)" : "\(missedBatchCount) of \(missedCount)")
                     .font(.body.monospacedDigit())
                     .foregroundStyle(QuizzlerTheme.textMuted)
-                Image(systemName: "arrow.right.circle.fill")
-                    .font(.body)
-                    .foregroundStyle(missedCount > 0 ? QuizzlerTheme.primaryCyan : QuizzlerTheme.textMuted)
+                MotifIcon(glyph: .continueForward)
             }
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: 44)
@@ -309,9 +303,7 @@ struct TodayView: View {
                         .font(.body)
                         .foregroundStyle(QuizzlerTheme.success)
                 }
-                Image(systemName: "arrow.right.circle.fill")
-                    .font(.body)
-                    .foregroundStyle(QuizzlerTheme.primaryCyan)
+                MotifIcon(glyph: .continueForward)
             }
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: 44)

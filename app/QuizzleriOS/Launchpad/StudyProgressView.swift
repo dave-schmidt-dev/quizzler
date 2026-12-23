@@ -178,9 +178,7 @@ struct StudyProgressView: View {
                 Text("\(insights.due.due)")
                     .font(.title3.monospacedDigit().weight(.semibold))
                     .foregroundStyle(QuizzlerTheme.primaryCyan)
-                Image(systemName: "arrow.right.circle.fill")
-                    .font(.body)
-                    .foregroundStyle(QuizzlerTheme.primaryCyan)
+                MotifIcon(glyph: .continueForward)
             }
             .frame(minHeight: QuizzlerTheme.minimumTouchTarget)
             .contentShape(Rectangle())
@@ -235,9 +233,7 @@ struct StudyProgressView: View {
                     Text("\(insights.recentMisses.count)")
                         .font(.title3.monospacedDigit().weight(.semibold))
                         .foregroundStyle(QuizzlerTheme.warning)
-                    Image(systemName: "arrow.right.circle.fill")
-                        .font(.body)
-                        .foregroundStyle(QuizzlerTheme.primaryCyan)
+                    MotifIcon(glyph: .continueForward)
                 }
                 .frame(minHeight: QuizzlerTheme.minimumTouchTarget)
                 .contentShape(Rectangle())

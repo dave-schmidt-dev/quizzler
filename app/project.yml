@@ -180,6 +180,7 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - QuizzleriOSTests/QuestionRendererSnapshotTests.swift
+      - QuizzleriOSTests/MotifRenderTests.swift
     dependencies:
       - target: QuizzleriOS
     settings:

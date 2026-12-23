@@ -41,6 +41,7 @@
 		374301C3A75891738E4F4556 /* QuizzlerDiagnosticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD4200911F9175BAD95B56A4 /* QuizzlerDiagnosticsTests.swift */; };
 		3AE3E15701993086EA9D7A36 /* ProgressMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B186B4361F5612EC6B10115 /* ProgressMergeTests.swift */; };
 		3EEA7F69B45BA7EF269C1871 /* PackFingerprintTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2286AD7AE75B34DC4C4A9B2A /* PackFingerprintTests.swift */; };
+		428FF38F31B53EE76304E9D3 /* MotifIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331D6CA3DBB6E21C3053F2BB /* MotifIcon.swift */; };
 		42BFBE38FA1CD421C91BC23D /* CloudProgressRecoveryPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B5F2C363553C5EF4850F0A /* CloudProgressRecoveryPersistenceTests.swift */; };
 		43AD3BA99012E1CDAC9A565B /* StudyInsightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B9CF179A7BD9A21CEE6EDF2 /* StudyInsightsTests.swift */; };
 		4500D92E4518720F3446BF90 /* CloudKitMappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B547D6FC98E0B2F244DAA625 /* CloudKitMappingTests.swift */; };
@@ -88,6 +89,7 @@
 		96E28CFF927C8AB8B95625F4 /* CurriculumLabUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E15DDFB8BD7565845FF0F8A /* CurriculumLabUITests.swift */; };
 		9766F7F0890B5093F45D0479 /* ReviewCaptureUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B36901536E3B4AFF0CC2A5AF /* ReviewCaptureUITests.swift */; };
 		979BDF27E9B49E1F4F7384F0 /* SessionResumeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED0C3D6ABC73792F63F08D5F /* SessionResumeTests.swift */; };
+		9A5F74898835A8B99F404517 /* MotifRenderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C71D5FFF914DBEDB4C1AB794 /* MotifRenderTests.swift */; };
 		A1239F13B6B244EB4CBFB50C /* StudyCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD8678F4C176FE085BCEE675 /* StudyCatalog.swift */; };
 		A2961137E2FB10E419C77534 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CE377D32E0240CB2205FC1D /* TodayView.swift */; };
 		AA38046115AAF8AF79C840C7 /* QuietPowerShellLabViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED399BFDC301689B9EA22450 /* QuietPowerShellLabViews.swift */; };
@@ -224,6 +226,7 @@
 		2EE2CEC538B7F9C6E2AC60B4 /* QuestionShellTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionShellTests.swift; sourceTree = "<group>"; };
 		307FDC3D30839D306A438268 /* QuizzlerTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizzlerTheme.swift; sourceTree = "<group>"; };
 		32B93199CF78AEEC487CF6E3 /* LaunchpadView+SessionPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LaunchpadView+SessionPersistence.swift"; sourceTree = "<group>"; };
+		331D6CA3DBB6E21C3053F2BB /* MotifIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotifIcon.swift; sourceTree = "<group>"; };
 		33B5F2C363553C5EF4850F0A /* CloudProgressRecoveryPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudProgressRecoveryPersistenceTests.swift; sourceTree = "<group>"; };
 		3639C88056C5E94BE9DF1F97 /* PartialInstallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartialInstallTests.swift; sourceTree = "<group>"; };
 		3746392F12B34DB0251483EC /* CloudProgressRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudProgressRepositoryTests.swift; sourceTree = "<group>"; };
@@ -298,6 +301,7 @@
 		BF8D7D51914C54646AE69C3A /* QuizzleriOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = QuizzleriOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C090A2E0FF8277014A397B62 /* LearnNewPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearnNewPlanTests.swift; sourceTree = "<group>"; };
 		C0CAF5D5A772A16ACD6E647D /* QuestionRendererSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionRendererSnapshotTests.swift; sourceTree = "<group>"; };
+		C71D5FFF914DBEDB4C1AB794 /* MotifRenderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotifRenderTests.swift; sourceTree = "<group>"; };
 		C7DF05502C071893A4993A94 /* HostedLaunchpad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostedLaunchpad.swift; sourceTree = "<group>"; };
 		C80F62365D1D0B799971EA74 /* QuizzleriOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = QuizzleriOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C83C5FED8460127A05BCEAE1 /* LabProgressStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabProgressStoreTests.swift; sourceTree = "<group>"; };
@@ -438,6 +442,7 @@
 			isa = PBXGroup;
 			children = (
 				68D06B59982D956A70A5D9DA /* InfoPopoverButton.swift */,
+				331D6CA3DBB6E21C3053F2BB /* MotifIcon.swift */,
 				307FDC3D30839D306A438268 /* QuizzlerTheme.swift */,
 			);
 			path = DesignSystem;
@@ -600,6 +605,7 @@
 				7696A8013628CC176BC8F64D /* HostedPreferencesTests.swift */,
 				BD8D21E2AD51414BB10018F7 /* HostedScreen.swift */,
 				C83C5FED8460127A05BCEAE1 /* LabProgressStoreTests.swift */,
+				C71D5FFF914DBEDB4C1AB794 /* MotifRenderTests.swift */,
 				C0CAF5D5A772A16ACD6E647D /* QuestionRendererSnapshotTests.swift */,
 				2EE2CEC538B7F9C6E2AC60B4 /* QuestionShellTests.swift */,
 				B2A38D0A0468FBABB992976C /* SessionCommandsTests.swift */,
@@ -1013,6 +1019,7 @@
 				F214759BF5DE425DDC2E6660 /* LaunchpadView+SessionPersistence.swift in Sources */,
 				318EDA0F43A896F3B66F33CD /* LaunchpadView+StudyContent.swift in Sources */,
 				C5C6C9C3F8BB069FB6532EAD /* LaunchpadView.swift in Sources */,
+				428FF38F31B53EE76304E9D3 /* MotifIcon.swift in Sources */,
 				ED6534639EEA34D5463D78CB /* QuestionLeitnerViews.swift in Sources */,
 				87FD20AD166022D0DFA7C4C4 /* QuestionRenderer.swift in Sources */,
 				109A446D3F47B70C50637F6A /* QuestionShellView.swift in Sources */,
@@ -1059,6 +1066,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9A5F74898835A8B99F404517 /* MotifRenderTests.swift in Sources */,
 				F03BF35E44FD9A5BEBAB092A /* QuestionRendererSnapshotTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

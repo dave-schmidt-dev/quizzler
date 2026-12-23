@@ -206,9 +206,7 @@ struct QuestionShellView: View {
             Button {
                 reportPresented = true
             } label: {
-                Image(systemName: "flag")
-                    .font(.body)
-                    .foregroundStyle(QuizzlerTheme.textMuted)
+                MotifIcon(glyph: .report)
                     .frame(width: QuizzlerTheme.minimumTouchTarget, height: QuizzlerTheme.minimumTouchTarget)
             }
             .accessibilityLabel("Report")
