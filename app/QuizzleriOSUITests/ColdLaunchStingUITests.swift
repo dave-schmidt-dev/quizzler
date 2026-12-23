@@ -9,7 +9,7 @@ final class ColdLaunchStingUITests: XCTestCase {
         super.tearDown()
     }
 
-    /// The separate settled fixture proves the surface exists. A normal launch can finish
+    /// `ColdLaunchStingLayoutTests` proves the surface exists. A normal launch can finish
     /// before XCUITest returns from app.launch(), so assert the durable completion state here.
     func testColdLaunchStingCompletesAndDoesNotReplayOnForegroundReturn() {
         let app = XCUIApplication()
@@ -32,17 +32,5 @@ final class ColdLaunchStingUITests: XCTestCase {
 
         XCTAssertFalse(sting.exists, "Cold launch sting must not replay on second foreground return")
         XCTAssertTrue(todayButton.exists, "Normal app UI should remain visible on foreground return")
-    }
-
-    /// Verifies the explicit settled sting UI test launch mode for reliable UI inspection and snapshot verification.
-    func testSettledStingLaunchModePresentsWithoutDismissing() {
-        let app = XCUIApplication()
-        app.launchEnvironment["QUIZZLER_UI_TEST_LAUNCH_STING_SETTLED"] = "enabled"
-        app.launch()
-
-        let sting = app.descendants(matching: .any)["launch.zero-delta-sting"]
-        XCTAssertTrue(sting.waitForExistence(timeout: timeout), "Settled sting fixture should appear")
-        XCTAssertTrue(app.frame.contains(sting.frame), "Sting lockup should fit within app frame")
-        XCTAssertGreaterThan(sting.frame.width, 0)
     }
 }

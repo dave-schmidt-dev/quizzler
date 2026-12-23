@@ -142,6 +142,7 @@ targets:
       - QuizzleriOSTests/HostedLaunchpad.swift
       - QuizzleriOSTests/HostedFixtureTests.swift
       - QuizzleriOSTests/CardShuffleMotionTests.swift
+      - QuizzleriOSTests/ColdLaunchStingLayoutTests.swift
       - QuizzleriOSTests/HostedLaunchpadTests.swift
       - QuizzleriOSTests/HostedNavigationTests.swift
       - QuizzleriOSTests/HostedPreferencesTests.swift

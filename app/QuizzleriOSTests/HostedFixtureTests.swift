@@ -9,8 +9,10 @@ import XCTest
 final class HostedFixtureTests: XCTestCase {
     private var screen: HostedScreen!
 
-    private func host(contentSize: UIContentSizeCategory = .large) async throws {
-        screen = try await HostedScreen(UITestFixtureView(), contentSize: contentSize)
+    private func host(
+        size: CGSize = CGSize(width: 393, height: 852), contentSize: UIContentSizeCategory = .large
+    ) async throws {
+        screen = try await HostedScreen(UITestFixtureView(), size: size, contentSize: contentSize)
         try await screen.require("fixture-title")
     }
 
@@ -97,6 +99,20 @@ final class HostedFixtureTests: XCTestCase {
         for label in ["Select pack", "Select mode", "Start review", "Sync state"] {
             let control = try await screen.require(label)
             XCTAssertTrue(screen.bounds.contains(control.frame), "\(label) is off screen at \(control.frame)")
+        }
+    }
+
+    func testFitsPhoneAndPadInBothOrientations() async throws {
+        for size in [CGSize(width: 393, height: 852), CGSize(width: 820, height: 1180)] {
+            for shape in [size, CGSize(width: size.height, height: size.width)] {
+                try await host(size: shape)
+                for name in ["fixture-title", "fixture-select-pack", "fixture-select-mode", "fixture-start-review"] {
+                    let element = try await screen.require(name)
+                    XCTAssertGreaterThanOrEqual(element.frame.minX, 0, "\(name) at \(shape)")
+                    XCTAssertLessThanOrEqual(element.frame.maxX, shape.width, "\(name) at \(shape)")
+                }
+                screen.close()
+            }
         }
     }
 

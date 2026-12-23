@@ -188,7 +188,9 @@ bash scripts/review_captures.sh          # milestone only: review screenshots (R
 
 Keep that suite small (launch, quit, one or two end-to-end journeys). A UI test
 that only checks model or view state should become a headless unit, model, or
-snapshot test.
+snapshot test. `HostedScreen` and `HostedLaunchpad` (in `app/QuizzleriOSTests/`)
+host a real screen inside the test app, read its accessibility tree, and
+activate its controls without a UI-test runner.
 
 ### Verify-once gate
 

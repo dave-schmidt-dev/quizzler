@@ -10,6 +10,7 @@
 		0303A7E99FA200C5DFB0B20A /* CloudKitDevelopmentProbeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46A7949039F2D15399CF2FA7 /* CloudKitDevelopmentProbeTests.swift */; };
 		03FF333765FFD27BCCB56B7D /* LaunchpadView+Header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97B5023B2B713742AEE577ED /* LaunchpadView+Header.swift */; };
 		04160646910B12802068EA3B /* CloudProgressRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3746392F12B34DB0251483EC /* CloudProgressRepositoryTests.swift */; };
+		049049AA17BF44896CCF42B6 /* ColdLaunchStingLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE228ABBAC4505BFD71020AB /* ColdLaunchStingLayoutTests.swift */; };
 		04D6DAC78E127600D65C3A1D /* CloudStatusFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16AE944870D2B9E0A61F2189 /* CloudStatusFixture.swift */; };
 		064A222390432D932591835C /* LearnNewPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C090A2E0FF8277014A397B62 /* LearnNewPlanTests.swift */; };
 		0AD2F1BBF368DE60372C7165 /* CloudProgressRetentionPruneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C40B86E599BCC1A251F9441 /* CloudProgressRetentionPruneTests.swift */; };
@@ -328,6 +329,7 @@
 		DB378C8F2E3642EE27791046 /* QuestionShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionShellView.swift; sourceTree = "<group>"; };
 		DBD6670D2C1A785B5425AABF /* CloudLaunchpadProgressRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudLaunchpadProgressRepository.swift; sourceTree = "<group>"; };
 		DD8678F4C176FE085BCEE675 /* StudyCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyCatalog.swift; sourceTree = "<group>"; };
+		DE228ABBAC4505BFD71020AB /* ColdLaunchStingLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColdLaunchStingLayoutTests.swift; sourceTree = "<group>"; };
 		DFE7A6BA2A1A6B3771FA08D0 /* ProgressRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRepository.swift; sourceTree = "<group>"; };
 		E192DA2FEA57B7AEFF6EF631 /* QuizzlerSnapshotTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = QuizzlerSnapshotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E2829F06096D416642BFF385 /* QuietPowerShellLabProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuietPowerShellLabProgress.swift; sourceTree = "<group>"; };
@@ -607,6 +609,7 @@
 			children = (
 				A396113210065DE844D49D00 /* CardShuffleMotionTests.swift */,
 				46A7949039F2D15399CF2FA7 /* CloudKitDevelopmentProbeTests.swift */,
+				DE228ABBAC4505BFD71020AB /* ColdLaunchStingLayoutTests.swift */,
 				D2D68D6356E2F31D6987A07F /* ControlledProgressRepository.swift */,
 				0690B119446CDE3982A6018B /* CurriculumCaseTests.swift */,
 				9F3AC7FE403431E562823DA1 /* DiagnosticsLifecycleTests.swift */,
@@ -963,6 +966,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C609186DB5FFEE10E133F926 /* CardShuffleMotionTests.swift in Sources */,
+				049049AA17BF44896CCF42B6 /* ColdLaunchStingLayoutTests.swift in Sources */,
 				1DE50C2BD92309BE8D5B4F1F /* ControlledProgressRepository.swift in Sources */,
 				319B50F4AFF6DE0445CD1865 /* CurriculumCaseTests.swift in Sources */,
 				623F454FC6F7C64B1FF44037 /* DiagnosticsLifecycleTests.swift in Sources */,

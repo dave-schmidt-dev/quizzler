@@ -61,6 +61,42 @@ final class HostedNavigationTests: XCTestCase {
         XCTAssertTrue(left, "Your courses stayed after returning")
     }
 
+    /// Progress starts the same retry Today does, and keeps the sync status.
+    func testProgressRetriesAMissedAnswer() async throws {
+        launchpad = try await HostedLaunchpad()
+        try await screen.tap("today-hero-start")
+        try await launchpad.answer(correctly: false)
+        try await screen.tap("session-end")
+        try await screen.require("today-hero-start")
+
+        try await screen.tap("Progress")
+        try await screen.require("Questions seen")
+        XCTAssertTrue(screen.exists("global-progress-status"), "Progress lost the sync status")
+        let retry = try await screen.require("progress-retry-missed")
+        XCTAssertTrue(screen.bounds.contains(retry.frame), "retry needs a scroll")
+        try await screen.tap("progress-retry-missed")
+        let count = try await launchpad.position().count
+        XCTAssertEqual(count, 1, "the retry session is not the one missed question")
+    }
+
+    func testSettingsShowsItsControlsOneSyncStatusAndOneVersion() async throws {
+        launchpad = try await HostedLaunchpad()
+        try await screen.tap("Settings")
+        for name in ["settings-default-session-limit", "settings-scheduled-review", "settings-maximum-leitner-level"] {
+            let control = try await screen.require(name)
+            XCTAssertTrue(screen.bounds.contains(control.frame), "\(name) needs a scroll")
+        }
+        let level = try await screen.require("settings-maximum-leitner-level")
+        XCTAssertTrue((level.label + level.value).contains("5"), "the level is not stated: \(level.label) \(level.value)")
+
+        let count = { (name: String) in self.screen.elements.filter { $0.identifier == name }.count }
+        XCTAssertEqual(count("global-progress-status"), 1)
+        XCTAssertEqual(count("settings-progress-status"), 0, "Settings repeats the shared sync status")
+        XCTAssertEqual(count("settings-app-version"), 1)
+        let version = try await screen.require("settings-app-version")
+        XCTAssertNotNil(version.label.wholeMatch(of: /Quizzler \d+\.\d+\.\d+ \(\d+\)/), version.label)
+    }
+
     func testReportSheetPreviewsTheQuestionWithoutRepeatingTheHeader() async throws {
         launchpad = try await HostedLaunchpad()
         try await screen.tap("today-hero-start")

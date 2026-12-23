@@ -47,7 +47,7 @@ enum ColdLaunchStingPolicy {
 #endif
 }
 
-private struct ColdLaunchStingSurface: View {
+struct ColdLaunchStingSurface: View {
     @Environment(\.colorScheme) private var colorScheme
     var startSettled: Bool = false
     var onFinished: (() -> Void)?

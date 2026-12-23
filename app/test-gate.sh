@@ -341,7 +341,7 @@ run_sync_phase() {
   echo "sync phase passed ($count tests)"
 }
 
-ACCESSIBILITY_TEST_CASE_COUNT=9
+ACCESSIBILITY_TEST_CASE_COUNT=7
 ACCESSIBILITY_RECEIPT_ENTRIES=()
 
 accessibility_destination_class() {
