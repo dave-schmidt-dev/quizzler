@@ -392,6 +392,9 @@ final class LaunchpadProgressModel: ObservableObject {
                 if let error = error as? CloudProgressRepositoryError,
                    error == .accountIsolationRequired {
                     persistenceState = .accountChanged
+                    // Saving is local, so it never waits for the account. The
+                    // sync that follows the save reports the change again.
+                    persistNextBatch()
                 } else if unsavedAnswers.isEmpty {
                     // The CloudKit checkpoint is already durable. A failed
                     // transfer must not be presented as a failed local save.

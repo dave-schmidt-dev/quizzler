@@ -121,11 +121,33 @@ final class UnsavedAnswerTests: XCTestCase {
         await gate.waitUntilPaused()
         model.recordAndSave(answer(0))
         XCTAssertEqual(model.answered, 1)
+        // Long enough for a save that did not wait to reach the repository.
+        try await Task.sleep(for: .milliseconds(100))
+        let savesDuringChange = await repository.saveCallCount()
+        XCTAssertEqual(savesDuringChange, 0, "the save overlapped the level change")
         await gate.release()
         try await settle(model) { $0.unsavedAnswers.isEmpty && $0.persistenceState == .local }
         XCTAssertEqual(model.answered, 1)
         XCTAssertEqual(model.maximumLeitnerLevel, 3)
         let saves = await repository.saveCallCount()
+        XCTAssertEqual(saves, 1)
+    }
+
+    /// The answer is safe on this device even when iCloud refuses the account.
+    func testAnAnswerGivenDuringASyncIsSavedWhenTheAccountChanged() async throws {
+        let repository = AccountChangeRepository()
+        let model = LaunchpadProgressModel(repository: repository, diagnostics: nil)
+        model.load()
+        try await settle(model) { $0.persistenceState == .synced }
+
+        let hold = await repository.changeAccountDuringNextSync()
+        model.synchronizeOnForeground()
+        await hold.waitUntilPaused()
+        model.recordAndSave(answer(0))
+        await hold.release()
+        try await settle(model) { $0.unsavedAnswers.isEmpty && $0.persistenceState == .accountChanged }
+        XCTAssertEqual(model.answered, 1)
+        let saves = await repository.base.saveCallCount()
         XCTAssertEqual(saves, 1)
     }
 
@@ -181,4 +203,29 @@ private actor SlowReadbackRepository: LaunchpadProgressRepository {
     func queueIssue(_ issue: QuestionIssue) async throws -> QuestionIssue { issue }
     func progressSnapshots() async -> AsyncStream<ProgressEnvelope> { await base.progressSnapshots() }
     func synchronize() async throws { try await base.synchronize() }
+}
+
+/// Syncs normally until told otherwise. Every sync then waits on the returned
+/// gate the first time, and fails because the iCloud account changed.
+private actor AccountChangeRepository: LaunchpadProgressRepository {
+    nonisolated let syncMode: LaunchpadSyncMode = .cloudKit
+    let base = ControlledProgressRepository(syncMode: .cloudKit)
+    private var hold: MaximumLevelChangeGate?
+
+    func changeAccountDuringNextSync() -> MaximumLevelChangeGate {
+        let gate = MaximumLevelChangeGate()
+        hold = gate
+        return gate
+    }
+
+    func synchronize() async throws {
+        guard let hold else { return }
+        await hold.pause()
+        throw CloudProgressRepositoryError.accountIsolationRequired
+    }
+
+    func snapshot() async throws -> ProgressEnvelope { try await base.snapshot() }
+    func save(_ session: SessionDetail) async throws -> ProgressOperation { try await base.save(session) }
+    func queueIssue(_ issue: QuestionIssue) async throws -> QuestionIssue { issue }
+    func progressSnapshots() async -> AsyncStream<ProgressEnvelope> { await base.progressSnapshots() }
 }
