@@ -90,6 +90,26 @@ final class IssueInboxModel: ObservableObject {
 }
 #endif
 
+/// Asks the Mac to look for question reports, and shows while it does. It takes
+/// plain values so its busy state can be tested off the Mac.
+struct IssueCheckRow: View {
+    let isChecking: Bool
+    let onCheck: () -> Void
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Button("Check now", action: onCheck)
+                .foregroundStyle(QuizzlerTheme.primaryCyan)
+                .disabled(isChecking)
+                .accessibilityIdentifier("issue-inbox-check-now")
+
+            if isChecking {
+                CardShuffleView(size: .mini, label: "Checking for reports")
+            }
+        }
+    }
+}
+
 struct SettingsView: View {
     @ObservedObject var catalog: StudyCatalogModel
     @ObservedObject var progress: LaunchpadProgressModel
@@ -125,14 +145,9 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier("settings-maximum-leitner-level")
                 if progress.isApplyingMaximumLevelChange {
-                    HStack(spacing: 8) {
-                        ProgressView()
-                            .controlSize(.small)
-                        Text("Applying the new maximum level")
-                            .font(.caption)
-                            .foregroundStyle(QuizzlerTheme.textMuted)
-                    }
-                    .accessibilityIdentifier("settings-maximum-leitner-progress")
+                    LoadingRow(text: "Applying the new maximum level")
+                        .font(.caption)
+                        .accessibilityIdentifier("settings-maximum-leitner-progress")
                 }
                 if let maximumLevelError = progress.maximumLevelError {
                     Text(maximumLevelError)
@@ -176,19 +191,7 @@ struct SettingsView: View {
                     .accessibilityIdentifier("issue-inbox-received")
                 LabeledContent("Last checked", value: lastCheckedDescription)
                     .accessibilityIdentifier("issue-inbox-last-checked")
-                HStack(spacing: 8) {
-                    Button("Check now") {
-                        issueInbox.refresh()
-                    }
-                    .foregroundStyle(QuizzlerTheme.primaryCyan)
-                    .disabled(issueInbox.isCheckRunning)
-                    .accessibilityIdentifier("issue-inbox-check-now")
-
-                    if issueInbox.isCheckRunning {
-                        ProgressView()
-                            .controlSize(.small)
-                    }
-                }
+                IssueCheckRow(isChecking: issueInbox.isCheckRunning, onCheck: issueInbox.refresh)
                 if let failure = issueInbox.lastFailureReason {
                     Text(failure)
                         .font(.caption)

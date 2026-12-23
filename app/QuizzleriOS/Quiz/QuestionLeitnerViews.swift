@@ -195,8 +195,12 @@ struct QuestionReviewHistorySheet: View {
                 } else if let history {
                     historyContent(history)
                 } else {
-                    ProgressView("Loading history…")
-                        .tint(QuizzlerTheme.primaryCyan)
+                    VStack(spacing: 14) {
+                        CardShuffleView(size: .large)
+                        Text("Loading history…")
+                            .font(.subheadline)
+                            .foregroundStyle(QuizzlerTheme.textMuted)
+                    }
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)

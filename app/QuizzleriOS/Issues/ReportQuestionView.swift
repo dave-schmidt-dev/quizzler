@@ -199,15 +199,9 @@ struct ReportQuestionView: View {
     @ViewBuilder
     private var statusFeedback: some View {
         if saving {
-            HStack(spacing: 8) {
-                ProgressView()
-                    .controlSize(.small)
-                Text("Saving report…")
-            }
-            .font(.subheadline)
-            .foregroundStyle(QuizzlerTheme.textMuted)
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel("Saving report")
+            LoadingRow(text: "Saving report…")
+                .font(.subheadline)
+                .accessibilityLabel("Saving report")
         } else if queued {
             Text("Saved. Quizzler sends it with your next sync, and it is filed on your Mac for review.")
                 .font(.subheadline)

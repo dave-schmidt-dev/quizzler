@@ -141,9 +141,11 @@ targets:
       - QuizzleriOSTests/HostedScreen.swift
       - QuizzleriOSTests/HostedLaunchpad.swift
       - QuizzleriOSTests/HostedFixtureTests.swift
+      - QuizzleriOSTests/CardShuffleMotionTests.swift
       - QuizzleriOSTests/HostedLaunchpadTests.swift
       - QuizzleriOSTests/HostedNavigationTests.swift
       - QuizzleriOSTests/HostedPreferencesTests.swift
+      - QuizzleriOSTests/LoadingHostTests.swift
     dependencies:
       - target: QuizzleriOS
     settings:

@@ -23,6 +23,57 @@ final class MotifRenderTests: XCTestCase {
         XCTAssertGreaterThan(largest.pointSize.width, regular.pointSize.width)
         XCTAssertEqual(largest.pointSize.width, largest.pointSize.height)
     }
+
+    func testLoaderDrawsEverySampledFrame() throws {
+        for size in CardShuffleMotion.Size.allCases {
+            let rest = try frame(size, 0)
+            XCTAssertEqual(rest.pointSize, CGSize(width: size.stage, height: size.stage))
+            XCTAssertGreaterThan(rest.share(of: QuizzlerTheme.primaryCyan), 0.02, "\(size)")
+            XCTAssertGreaterThan(rest.share(of: QuizzlerTheme.raisedCard), 0.1, "\(size)")
+            // Mid-swap both cards are tinted, so compare whole frames there.
+            for time in [250, 480, 570, 850, 1100] as [Double] {
+                XCTAssertNotEqual(try frame(size, time).pixels, rest.pixels, "\(size) at \(time) ms")
+            }
+            XCTAssertEqual(try frame(size, 1600).pixels, rest.pixels, "\(size) does not settle")
+        }
+        // The answer notch belongs to the large card only.
+        XCTAssertGreaterThan(try frame(.large, 0).share(of: QuizzlerTheme.answerNotch), 0.003)
+        XCTAssertEqual(try frame(.mini, 0).share(of: QuizzlerTheme.answerNotch), 0)
+    }
+
+    func testReduceMotionHoldsTheRestingStack() throws {
+        for size in CardShuffleMotion.Size.allCases {
+            let still = try Bitmap(
+                CardShuffleView(size: size).environment(\._accessibilityReduceMotion, true),
+                named: "reduced-\(size)", in: self
+            )
+            XCTAssertEqual(still.pixels, try frame(size, 0).pixels, "\(size)")
+            XCTAssertNotEqual(still.pixels, try frame(size, 480).pixels, "every frame looks the same")
+        }
+    }
+
+    /// The motif replaced every spinner; the header sync badge keeps its symbol.
+    func testNoIndeterminateSpinnerReturns() throws {
+        let sources = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("QuizzleriOS")
+        let files = try XCTUnwrap(FileManager.default.enumerator(at: sources, includingPropertiesForKeys: nil))
+            .compactMap { $0 as? URL }.filter { $0.pathExtension == "swift" }
+        XCTAssertGreaterThan(files.count, 20)
+        for file in files {
+            let source = try String(contentsOf: file, encoding: .utf8)
+            XCTAssertNil(source.firstMatch(of: /\bProgressView\((?!value:)/), file.lastPathComponent)
+            if file.lastPathComponent != "CoursesView.swift" {
+                XCTAssertFalse(source.contains("arrow.triangle.2.circlepath"), file.lastPathComponent)
+            }
+        }
+    }
+
+    private func frame(_ size: CardShuffleMotion.Size, _ time: Double) throws -> Bitmap {
+        try Bitmap(
+            CardShuffleFrameView(size: size, milliseconds: time).frame(width: size.stage, height: size.stage),
+            named: "shuffle-\(size)-\(Int(time))", in: self
+        )
+    }
 }
 
 /// The pixels of one rendered view.
@@ -31,7 +82,7 @@ struct Bitmap {
     static let scale: CGFloat = 3
 
     let pointSize: CGSize
-    private let pixels: [UInt8]
+    let pixels: [UInt8]
 
     /// Renders `view` and attaches the image to `test` as `name`.
     init(_ view: some View, named name: String, in test: XCTestCase) throws {

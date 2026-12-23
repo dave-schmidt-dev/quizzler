@@ -25,6 +25,7 @@ Noteworthy user-facing changes are recorded here. This project follows [Keep a C
 ### Changed
 
 - Rows that start or continue work, and the question Report button, use the approved motif icons in the muted ink.
+- Every open-ended wait (packs, reviews, question history, saves, report checks) shows the approved card-shuffle motif instead of a spinner; Reduce Motion holds it still.
 - Pack lint rules share one single-answer index guard, preserving existing findings and rejection of boolean answer keys.
 
 - Nine Python regression suites are grouped by responsibility with shared fixtures; all existing tests remain in the default discovery runner.

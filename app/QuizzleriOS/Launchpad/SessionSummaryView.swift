@@ -195,8 +195,7 @@ struct SessionSummaryView: View {
 
     @ViewBuilder private var persistenceStatusRows: some View {
         if saving {
-            Label("Saving progress locally…", systemImage: "arrow.triangle.2.circlepath")
-                .foregroundStyle(QuizzlerTheme.textMuted)
+            LoadingRow(text: "Saving progress locally…")
                 .accessibilityLabel("Saving progress locally")
         } else if accountChanged {
             Text("This device has a different iCloud account. Your study history is safe on this device. Sign in to the original account to resume syncing.")

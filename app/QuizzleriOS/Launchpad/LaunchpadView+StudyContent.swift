@@ -143,7 +143,8 @@ private struct PackLoadingView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             eyebrow("Today")
-            Label("Loading question packs…", systemImage: "arrow.triangle.2.circlepath")
+            CardShuffleView(size: .large)
+            Text("Loading question packs…")
                 .font(.headline)
                 .foregroundStyle(QuizzlerTheme.textMuted)
                 .accessibilityLabel("Loading question packs")
@@ -228,8 +229,7 @@ private struct StudyPreparationView: View {
                     .multilineTextAlignment(.center)
                     .foregroundStyle(QuizzlerTheme.textMuted)
             } else {
-                ProgressView()
-                    .tint(QuizzlerTheme.primaryCyan)
+                CardShuffleView(size: .large)
                 Text("Preparing your reviews…")
                     .font(.subheadline)
                     .foregroundStyle(QuizzlerTheme.textMuted)
