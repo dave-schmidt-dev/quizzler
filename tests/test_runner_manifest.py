@@ -20,6 +20,12 @@ PACKAGE = ROOT / "package.json"
 GATE = ROOT / "app" / "test-gate.sh"
 XCTESTPLAN = ROOT / "app" / "Quizzler.xctestplan"
 APP_SCRIPTS = ROOT / "app" / "scripts"
+XCODE_PROJECT = ROOT / "app" / "Quizzler.xcodeproj" / "project.pbxproj"
+NATIVE_TEST_DIRECTORIES = (
+    ROOT / "app" / "QuizzlerKit" / "Tests" / "QuizzlerKitTests",
+    ROOT / "app" / "QuizzleriOSTests",
+    ROOT / "app" / "QuizzleriOSUITests",
+)
 
 # An app/scripts suite is only invisible if nothing names it. Each exclusion
 # must record why the gate cannot run it, so an unwired suite is a decision
@@ -209,6 +215,17 @@ class RunnerManifestTests(unittest.TestCase):
             sorted(target["target"]["name"] for target in plan["testTargets"]),
             ["QuizzlerKitTests", "QuizzlerSnapshotTests", "QuizzleriOSTests", "QuizzleriOSUITests"],
         )
+
+    def test_every_native_test_file_is_compiled_by_the_xcode_project(self):
+        """A test file added on disk but not regenerated into the project never runs."""
+        project = XCODE_PROJECT.read_text(encoding="utf-8")
+        on_disk = [path for folder in NATIVE_TEST_DIRECTORIES for path in folder.glob("*.swift")]
+        self.assertGreater(len(on_disk), 0)
+        missing = sorted(
+            str(path.relative_to(ROOT)) for path in on_disk
+            if f"/* {path.name} in Sources */" not in project
+        )
+        self.assertEqual(missing, [], "run `xcodegen generate` in app/ (check app/project.yml first)")
 
 
 if __name__ == "__main__":

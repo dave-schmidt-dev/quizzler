@@ -12,6 +12,7 @@
 		04160646910B12802068EA3B /* CloudProgressRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3746392F12B34DB0251483EC /* CloudProgressRepositoryTests.swift */; };
 		04D6DAC78E127600D65C3A1D /* CloudStatusFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16AE944870D2B9E0A61F2189 /* CloudStatusFixture.swift */; };
 		064A222390432D932591835C /* LearnNewPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C090A2E0FF8277014A397B62 /* LearnNewPlanTests.swift */; };
+		0AD2F1BBF368DE60372C7165 /* CloudProgressRetentionPruneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C40B86E599BCC1A251F9441 /* CloudProgressRetentionPruneTests.swift */; };
 		0B120836D1DD5693E55F39B3 /* PackCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 672E6EE2F45FC39AB278C58E /* PackCatalog.swift */; };
 		0B41B9EA93F451DDB8352066 /* QuizWorkflowUITests+Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3AFD35AE00611BA10F8A1DB /* QuizWorkflowUITests+Helpers.swift */; };
 		0CE87806A5C44D99D7D0A9FD /* QuestionIssueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D64207201ADB9383A6DFCB18 /* QuestionIssueTests.swift */; };
@@ -39,6 +40,7 @@
 		374301C3A75891738E4F4556 /* QuizzlerDiagnosticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD4200911F9175BAD95B56A4 /* QuizzlerDiagnosticsTests.swift */; };
 		3AE3E15701993086EA9D7A36 /* ProgressMergeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B186B4361F5612EC6B10115 /* ProgressMergeTests.swift */; };
 		3EEA7F69B45BA7EF269C1871 /* PackFingerprintTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2286AD7AE75B34DC4C4A9B2A /* PackFingerprintTests.swift */; };
+		42BFBE38FA1CD421C91BC23D /* CloudProgressRecoveryPersistenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33B5F2C363553C5EF4850F0A /* CloudProgressRecoveryPersistenceTests.swift */; };
 		43AD3BA99012E1CDAC9A565B /* StudyInsightsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B9CF179A7BD9A21CEE6EDF2 /* StudyInsightsTests.swift */; };
 		4500D92E4518720F3446BF90 /* CloudKitMappingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B547D6FC98E0B2F244DAA625 /* CloudKitMappingTests.swift */; };
 		4640E9E8F141F83FF8F91DB0 /* FixtureIsolationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 820C4B4107930C5A4034E856 /* FixtureIsolationTests.swift */; };
@@ -56,6 +58,7 @@
 		61DF6F798DD764CE935EE663 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F57FC717E78A7FBBF9BC4D3A /* Assets.xcassets */; };
 		623F454FC6F7C64B1FF44037 /* DiagnosticsLifecycleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F3AC7FE403431E562823DA1 /* DiagnosticsLifecycleTests.swift */; };
 		62D86D848AE302AF4BF1B13D /* ProgressMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAD92153F70E7201D892AA9B /* ProgressMerge.swift */; };
+		65454EB6E7554D0EF12B50AA /* CloudProgressCheckpointRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 497457991B95828272AF181C /* CloudProgressCheckpointRecoveryTests.swift */; };
 		6751D841FC2B5C25DB8D29D8 /* SyntheticPackFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 770E31CCF8818F65D2E9A5E5 /* SyntheticPackFixture.swift */; };
 		6B205EEFF427665BDE86EC3D /* StudyCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6738507638A66DE91B76EE9D /* StudyCatalogTests.swift */; };
 		6CDB132294779F97D5970CFF /* LocalProgressRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1FDBC39B28E818EAE17329 /* LocalProgressRepositoryTests.swift */; };
@@ -113,6 +116,7 @@
 		E0B205BE0BFA13B68C1D3264 /* PackManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9084DF67344929FDC4CB9C97 /* PackManifest.swift */; };
 		E2CB71D67EADDC7AFDCBE6F2 /* CoursesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD267293403E3059AB0504D9 /* CoursesView.swift */; };
 		E2F340FBB13B2388E804F856 /* StudySessionModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 539CA1E6B66CB4282EA8BFF9 /* StudySessionModels.swift */; };
+		E436C8BA03D7BA64A82752F8 /* CloudProgressOperationCapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB1EDB5E58DF5D3101A73A40 /* CloudProgressOperationCapTests.swift */; };
 		E83DBF33C7C13A9BF051B033 /* QuizzlerDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8304DA52307750E0E895D8 /* QuizzlerDiagnostics.swift */; };
 		E9D0F70B302C48D4307AAA43 /* PackFingerprint.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA161790E2ADC9A88C9D54A4 /* PackFingerprint.swift */; };
 		EA3AA18D789B9988348577D2 /* LaunchpadProgressModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 116EFB9F330CA48ECA465AF4 /* LaunchpadProgressModel.swift */; };
@@ -215,6 +219,7 @@
 		2EE2CEC538B7F9C6E2AC60B4 /* QuestionShellTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionShellTests.swift; sourceTree = "<group>"; };
 		307FDC3D30839D306A438268 /* QuizzlerTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizzlerTheme.swift; sourceTree = "<group>"; };
 		32B93199CF78AEEC487CF6E3 /* LaunchpadView+SessionPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LaunchpadView+SessionPersistence.swift"; sourceTree = "<group>"; };
+		33B5F2C363553C5EF4850F0A /* CloudProgressRecoveryPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudProgressRecoveryPersistenceTests.swift; sourceTree = "<group>"; };
 		3639C88056C5E94BE9DF1F97 /* PartialInstallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartialInstallTests.swift; sourceTree = "<group>"; };
 		3746392F12B34DB0251483EC /* CloudProgressRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudProgressRepositoryTests.swift; sourceTree = "<group>"; };
 		40E5E1C542E3B77CE015A970 /* ZeroDeltaSting */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ZeroDeltaSting; path = vendor/ZeroDeltaSting; sourceTree = SOURCE_ROOT; };
@@ -223,6 +228,7 @@
 		44DD9CC5414DCFF4CE5F2BEB /* Question.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Question.swift; sourceTree = "<group>"; };
 		45DDFC18AE9BB90BFBCC53C7 /* ActiveSessionStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionStoreTests.swift; sourceTree = "<group>"; };
 		46A7949039F2D15399CF2FA7 /* CloudKitDevelopmentProbeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitDevelopmentProbeTests.swift; sourceTree = "<group>"; };
+		497457991B95828272AF181C /* CloudProgressCheckpointRecoveryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudProgressCheckpointRecoveryTests.swift; sourceTree = "<group>"; };
 		4B96269328A4C96970696F76 /* SyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncStatus.swift; sourceTree = "<group>"; };
 		4FACD213C3AB07840C5D653C /* SessionResume.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionResume.swift; sourceTree = "<group>"; };
 		524122BC1D92C3060397DC02 /* CloudKitMapping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudKitMapping.swift; sourceTree = "<group>"; };
@@ -250,6 +256,7 @@
 		84A2270E9398F07F6155B636 /* QuietPowerShellLab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuietPowerShellLab.swift; sourceTree = "<group>"; };
 		84D6BCBD053975CE27F4E329 /* QuizzlerKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizzlerKit.swift; sourceTree = "<group>"; };
 		87D9401BE6CC2FD9935A107D /* ActiveSessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionStore.swift; sourceTree = "<group>"; };
+		8C40B86E599BCC1A251F9441 /* CloudProgressRetentionPruneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudProgressRetentionPruneTests.swift; sourceTree = "<group>"; };
 		8CE377D32E0240CB2205FC1D /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		8E15DDFB8BD7565845FF0F8A /* CurriculumLabUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurriculumLabUITests.swift; sourceTree = "<group>"; };
 		8EE28D548680460F952D6538 /* QuestionRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionRenderer.swift; sourceTree = "<group>"; };
@@ -277,6 +284,7 @@
 		B5A5C560CE35077E56C30813 /* TopicTitle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopicTitle.swift; sourceTree = "<group>"; };
 		B8C273E38A8BDD255B8B5669 /* LaunchpadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchpadView.swift; sourceTree = "<group>"; };
 		B96825A906A8B149A451AE58 /* QuizzlerAppDelegate+Diagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "QuizzlerAppDelegate+Diagnostics.swift"; sourceTree = "<group>"; };
+		BB1EDB5E58DF5D3101A73A40 /* CloudProgressOperationCapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudProgressOperationCapTests.swift; sourceTree = "<group>"; };
 		BCAFFA515B95495038FE53DF /* MacCatalystUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacCatalystUITests.swift; sourceTree = "<group>"; };
 		BD267293403E3059AB0504D9 /* CoursesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoursesView.swift; sourceTree = "<group>"; };
 		BF8D7D51914C54646AE69C3A /* QuizzleriOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = QuizzleriOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -504,7 +512,11 @@
 			children = (
 				45DDFC18AE9BB90BFBCC53C7 /* ActiveSessionStoreTests.swift */,
 				B547D6FC98E0B2F244DAA625 /* CloudKitMappingTests.swift */,
+				497457991B95828272AF181C /* CloudProgressCheckpointRecoveryTests.swift */,
+				BB1EDB5E58DF5D3101A73A40 /* CloudProgressOperationCapTests.swift */,
+				33B5F2C363553C5EF4850F0A /* CloudProgressRecoveryPersistenceTests.swift */,
 				3746392F12B34DB0251483EC /* CloudProgressRepositoryTests.swift */,
+				8C40B86E599BCC1A251F9441 /* CloudProgressRetentionPruneTests.swift */,
 				DA1ADACF17D7F446BEB3393A /* CloudSyncTransportTests.swift */,
 				268B1E90EDC27F118B11CF89 /* IssueInboxTests.swift */,
 				C090A2E0FF8277014A397B62 /* LearnNewPlanTests.swift */,
@@ -880,7 +892,11 @@
 			files = (
 				55C8383ECED37CB01FA33B82 /* ActiveSessionStoreTests.swift in Sources */,
 				4500D92E4518720F3446BF90 /* CloudKitMappingTests.swift in Sources */,
+				65454EB6E7554D0EF12B50AA /* CloudProgressCheckpointRecoveryTests.swift in Sources */,
+				E436C8BA03D7BA64A82752F8 /* CloudProgressOperationCapTests.swift in Sources */,
+				42BFBE38FA1CD421C91BC23D /* CloudProgressRecoveryPersistenceTests.swift in Sources */,
 				04160646910B12802068EA3B /* CloudProgressRepositoryTests.swift in Sources */,
+				0AD2F1BBF368DE60372C7165 /* CloudProgressRetentionPruneTests.swift in Sources */,
 				B3A3026826717E1DCCB27ABF /* CloudSyncTransportTests.swift in Sources */,
 				8A5137724E0728526CE9B20B /* IssueInboxTests.swift in Sources */,
 				064A222390432D932591835C /* LearnNewPlanTests.swift in Sources */,
