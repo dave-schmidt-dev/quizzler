@@ -138,6 +138,12 @@ targets:
       - QuizzleriOSTests/LabProgressStoreTests.swift
       - QuizzleriOSTests/SessionCommandsTests.swift
       - QuizzleriOSTests/DiagnosticsLifecycleTests.swift
+      - QuizzleriOSTests/HostedScreen.swift
+      - QuizzleriOSTests/HostedLaunchpad.swift
+      - QuizzleriOSTests/HostedFixtureTests.swift
+      - QuizzleriOSTests/HostedLaunchpadTests.swift
+      - QuizzleriOSTests/HostedNavigationTests.swift
+      - QuizzleriOSTests/HostedPreferencesTests.swift
     dependencies:
       - target: QuizzleriOS
     settings:
@@ -156,7 +162,6 @@ targets:
       - QuizzleriOSUITests/AccessibilityUITests.swift
       - QuizzleriOSUITests/ColdLaunchStingUITests.swift
       - QuizzleriOSUITests/StudyPreferencesUITests.swift
-      - QuizzleriOSUITests/InfoPopoverUITests.swift
       - QuizzleriOSUITests/CurriculumLabUITests.swift
       - QuizzleriOSUITests/MacCatalystUITests.swift
       - QuizzleriOSUITests/ReviewCapture.swift

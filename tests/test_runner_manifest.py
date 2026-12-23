@@ -216,6 +216,16 @@ class RunnerManifestTests(unittest.TestCase):
             ["QuizzlerKitTests", "QuizzlerSnapshotTests", "QuizzleriOSTests", "QuizzleriOSUITests"],
         )
 
+    def test_accessibility_count_matches_the_selected_test_classes(self):
+        """The accessibility sample fails unless exactly this many tests ran."""
+        declared = int(re.search(r"^ACCESSIBILITY_TEST_CASE_COUNT=(\d+)$", GATE.read_text(encoding="utf-8"), re.M)[1])
+        folder = ROOT / "app" / "QuizzleriOSUITests"
+        files = [*folder.glob("QuizWorkflowUITests*.swift"), folder / "AccessibilityUITests.swift"]
+        written = sum(
+            len(re.findall(r"^    func test\w+\(", path.read_text(encoding="utf-8"), re.M)) for path in files
+        )
+        self.assertEqual(declared, written)
+
     def test_every_native_test_file_is_compiled_by_the_xcode_project(self):
         """A test file added on disk but not regenerated into the project never runs."""
         project = XCODE_PROJECT.read_text(encoding="utf-8")

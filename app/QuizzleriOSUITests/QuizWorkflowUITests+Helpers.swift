@@ -124,25 +124,6 @@ extension QuizWorkflowUITests {
         return qidValue
     }
 
-    func assertQuestionStartsBelowHeader(_ app: XCUIApplication,
-                                                file: StaticString = #filePath,
-                                                line: UInt = #line) {
-        let position = app.staticTexts["session-position"]
-        let topic = app.staticTexts["question-topic"]
-        let prompt = app.staticTexts["question-prompt"]
-        let scroll = app.scrollViews["question-shell"]
-        XCTAssertTrue(position.waitForExistence(timeout: timeout), file: file, line: line)
-        XCTAssertTrue(topic.waitForExistence(timeout: timeout), file: file, line: line)
-        XCTAssertTrue(prompt.waitForExistence(timeout: timeout), file: file, line: line)
-        XCTAssertTrue(scroll.exists, file: file, line: line)
-        XCTAssertGreaterThan(topic.frame.minY, position.frame.maxY,
-                             "topic begins under the pinned header", file: file, line: line)
-        XCTAssertGreaterThan(prompt.frame.minY, topic.frame.maxY,
-                             "prompt begins above or inside the topic", file: file, line: line)
-        XCTAssertLessThan(prompt.frame.minY, scroll.frame.maxY,
-                          "prompt start is outside the visible question area", file: file, line: line)
-    }
-
     func integers(in text: String, matching pattern: String) throws -> [Int] {
         let regex = try NSRegularExpression(pattern: pattern)
         let whole = NSRange(text.startIndex..<text.endIndex, in: text)

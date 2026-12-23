@@ -281,46 +281,17 @@ final class CurriculumLabUITests: XCTestCase {
                       "Replay should clear pinned evidence")
     }
 
-    func testLearningLabRowAppearsOnlyWhileCySAPlusCourseIsSelected() {
-        let app = XCUIApplication()
-        app.launchEnvironment["QUIZZLER_UI_TEST_LOCAL_PROGRESS"] = "enabled"
-        app.launchEnvironment["QUIZZLER_UI_TEST_RESET_PREFERENCES"] = "enabled"
-        app.launch()
-
-        // Switch to a course other than CySA+ first, whatever the launch
-        // default is, so the later switch to CySA+ is a real course change.
-        selectCourse(in: app, matching: "course-card-", excluding: "course-card-cysa-plus/")
-        XCTAssertTrue(app.buttons["today-hero-start"].waitForExistence(timeout: timeout),
-                      "Today should show course actions for the selected non-CySA course")
-        XCTAssertFalse(app.buttons["today-learning-lab"].exists,
-                       "The CS0-004 lab row must be hidden while a non-CySA course is selected")
-
-        selectCourse(in: app, matching: "course-card-cysa-plus/")
-        XCTAssertTrue(app.buttons["today-learning-lab"].waitForExistence(timeout: timeout),
-                      "Switching to the CySA+ course should reveal the CS0-004 lab row")
-    }
-
     /// Selects a course from Your courses by card identifier prefix.
     ///
     /// A card identifier is `course-card-<courseID>/<packID>`, so a course is
     /// addressed by its installed course identity — never by its title text
     /// and without guessing its pack ID.
-    private func selectCourse(in app: XCUIApplication, matching prefix: String, excluding excludedPrefix: String? = nil) {
+    private func selectCourse(in app: XCUIApplication, matching prefix: String) {
         let changeCourse = app.buttons["today-change-course"]
         XCTAssertTrue(changeCourse.waitForExistence(timeout: timeout), "Today header course control is missing")
         changeCourse.tap()
 
-        let cardPredicate: NSPredicate
-        if let excludedPrefix {
-            cardPredicate = NSPredicate(
-                format: "identifier BEGINSWITH %@ AND NOT identifier BEGINSWITH %@",
-                prefix,
-                excludedPrefix
-            )
-        } else {
-            cardPredicate = NSPredicate(format: "identifier BEGINSWITH %@", prefix)
-        }
-        let card = app.buttons.matching(cardPredicate).firstMatch
+        let card = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix)).firstMatch
         XCTAssertTrue(card.waitForExistence(timeout: timeout), "No installed course card matches \(prefix)")
         card.tap()
 

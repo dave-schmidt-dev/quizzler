@@ -2,43 +2,14 @@ import XCTest
 import Foundation
 
 // C3: a session left mid-plan is saved device-locally, and Today offers to
-// continue it at the same question — both after leaving via Back to Today and
-// after relaunching the app mid-session.
+// continue it at the same question after relaunching the app mid-session.
+// Leaving through Back to Today is covered headlessly in HostedLaunchpadTests.
 //
 // Every assertion is structural: the installed pack decides the plan and the
 // question ids, so the tests read them from the running app. XCUITest's
 // `typeKey` does not deliver Return or Escape to SwiftUI shortcuts here, so
-// both tests tap controls only.
+// the test taps controls only.
 extension QuizWorkflowUITests {
-    func testLeavingAtQuestionThreeAndResumingKeepsThePlan() throws {
-        let app = XCUIApplication()
-        app.launchEnvironment["QUIZZLER_UI_TEST_LOCAL_PROGRESS"] = "enabled"
-        app.launch()
-
-        let original = try walkToQuestionThree(app)
-
-        let endSession = app.buttons["session-end"]
-        XCTAssertTrue(endSession.waitForExistence(timeout: timeout), "the question has no Back to Today control")
-        endSession.tap()
-
-        let resume = app.buttons["today-resume-session"]
-        XCTAssertTrue(resume.waitForExistence(timeout: timeout), "leaving mid-session offered no resume row")
-        let resumeParts = try integers(in: resume.label, matching: #"^Resume session · (\d+) of (\d+)$"#)
-        XCTAssertEqual(resumeParts[0], 3, "the resume row does not point at the third question: \(resume.label)")
-        XCTAssertEqual(resumeParts[1], original.planCount, "the resume row lost part of the plan: \(resume.label)")
-
-        resume.tap()
-
-        let position = app.staticTexts["session-position"]
-        XCTAssertTrue(position.waitForExistence(timeout: timeout), "resuming did not return to a question")
-        XCTAssertEqual(position.label, "Question 3 of \(original.planCount) in this session")
-        XCTAssertEqual(
-            try currentQuestionIdentifier(app),
-            original.questionID,
-            "resuming served a different question than the one the session left"
-        )
-    }
-
     func testRelaunchMidSessionResumesAtTheSameQuestion() throws {
         let app = XCUIApplication()
         app.launchEnvironment["QUIZZLER_UI_TEST_LOCAL_PROGRESS"] = "enabled"
