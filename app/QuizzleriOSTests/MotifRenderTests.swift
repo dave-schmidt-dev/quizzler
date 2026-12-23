@@ -43,12 +43,17 @@ final class MotifRenderTests: XCTestCase {
 
     func testReduceMotionHoldsTheRestingStack() throws {
         for size in CardShuffleMotion.Size.allCases {
-            let still = try Bitmap(
-                CardShuffleView(size: size).environment(\._accessibilityReduceMotion, true),
-                named: "reduced-\(size)", in: self
-            )
-            XCTAssertEqual(still.pixels, try frame(size, 0).pixels, "\(size)")
-            XCTAssertNotEqual(still.pixels, try frame(size, 480).pixels, "every frame looks the same")
+            // Half a second in, a moving loader is far from its resting stack.
+            func loader(reduced: Bool) throws -> Bitmap {
+                try Bitmap(
+                    CardShuffleView(size: size, started: Date(timeIntervalSinceNow: -0.48))
+                        .environment(\._accessibilityReduceMotion, reduced),
+                    named: "\(size)-reduced-\(reduced)", in: self
+                )
+            }
+            let rest = try frame(size, 0).pixels
+            XCTAssertEqual(try loader(reduced: true).pixels, rest, "\(size)")
+            XCTAssertNotEqual(try loader(reduced: false).pixels, rest, "\(size) never moves")
         }
     }
 

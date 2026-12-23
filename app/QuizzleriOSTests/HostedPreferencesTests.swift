@@ -40,6 +40,23 @@ final class HostedPreferencesTests: XCTestCase {
         try await screen.require("Ready to learn")
     }
 
+    func testScheduledReviewToggleHidesAndRestoresADueReview() async throws {
+        launchpad = try await HostedLaunchpad(dueQuestions: 3)
+        let offersReview = { self.screen.elements.contains { $0.label.hasPrefix("Scheduled review") } }
+        let offered = await screen.wait(until: offersReview)
+        XCTAssertTrue(offered, "three due questions produced no review offer")
+        for isOn in [false, true] {
+            try await screen.tap("Settings")
+            try await screen.tap("settings-scheduled-review")
+            let value = isOn ? "1" : "0"
+            let switched = await screen.wait { self.screen.find("settings-scheduled-review")?.value == value }
+            XCTAssertTrue(switched, "the switch did not reach \(value)")
+            try await screen.tap("Today")
+            let followed = await screen.wait { self.screen.exists("today-hero-start") && offersReview() == isOn }
+            XCTAssertTrue(followed, "with scheduled review \(isOn ? "on" : "off"), Today kept the other offer")
+        }
+    }
+
     func testProgressNotesLiveInInfoPopovers() async throws {
         launchpad = try await HostedLaunchpad()
         try await screen.tap("Progress")

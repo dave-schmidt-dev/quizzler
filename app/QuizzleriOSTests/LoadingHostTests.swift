@@ -10,8 +10,11 @@ final class LoadingHostTests: XCTestCase {
     private static let sizes = [CGSize(width: 393, height: 852), CGSize(width: 320, height: 568)]
 
     private var screen: HostedScreen!
+    private var holds: [MaximumLevelChangeGate] = []
 
     override func tearDown() async throws {
+        for hold in holds { await hold.release() }
+        holds = []
         screen?.close()
         screen = nil
     }
@@ -19,6 +22,8 @@ final class LoadingHostTests: XCTestCase {
     func testPackLoadingShowsUntilThePacksArrive() async throws {
         for size in Self.sizes {
             let gate = DispatchSemaphore(value: 0)
+            // The load blocks a shared thread, so free it however this ends.
+            defer { gate.signal() }
             let packs = SyntheticStudyPack.makeLoader(count: 5)
             screen = try await HostedScreen(launchpad(loading: { gate.wait(); return packs() }), size: size)
             let wait = try await screen.require("Loading question packs")
@@ -43,7 +48,7 @@ final class LoadingHostTests: XCTestCase {
 
     func testPreparingReviewsShowsUntilProgressIsReady() async throws {
         for size in Self.sizes {
-            let hold = MaximumLevelChangeGate()
+            let hold = makeHold()
             screen = try await HostedScreen(
                 launchpad(repository: HeldProgressRepository(hold), loading: SyntheticStudyPack.makeLoader(count: 5)),
                 size: size
@@ -60,7 +65,7 @@ final class LoadingHostTests: XCTestCase {
     }
 
     func testQuestionHistoryShowsUntilItLoads() async throws {
-        let hold = MaximumLevelChangeGate()
+        let hold = makeHold()
         screen = try await HostedScreen(QuestionReviewHistorySheet(
             identity: SeededStudyData.questions[0].identity,
             repository: HeldProgressRepository(hold),
@@ -77,7 +82,7 @@ final class LoadingHostTests: XCTestCase {
     }
 
     func testSavingAReportShowsUntilItIsQueued() async throws {
-        let hold = MaximumLevelChangeGate()
+        let hold = makeHold()
         let question = SeededStudyData.questions[0]
         screen = try await HostedScreen(ReportQuestionView(
             context: ReportQuestionContext(
@@ -126,6 +131,13 @@ final class LoadingHostTests: XCTestCase {
         try await screen.require("Applying the new maximum level")
         XCTAssertEqual(screen.elements.count, 1)
         assertOnScreen(screen.elements[0])
+    }
+
+    /// A gate that tearDown opens, so a failed test leaves nothing suspended.
+    private func makeHold() -> MaximumLevelChangeGate {
+        let hold = MaximumLevelChangeGate()
+        holds.append(hold)
+        return hold
     }
 
     private func assertOnScreen(_ element: HostedScreen.Element, line: UInt = #line) {

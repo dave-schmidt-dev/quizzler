@@ -31,6 +31,10 @@ final class HostedScreen {
         }
     }
 
+    /// How long to wait before calling something missing. Only a failure costs
+    /// this much, and other work on the machine can slow a test tenfold.
+    nonisolated static let patience: TimeInterval = 30
+
     private let window: UIWindow
 
     init(
@@ -76,7 +80,7 @@ final class HostedScreen {
 
     /// Waits for `name`, then returns it.
     @discardableResult
-    func require(_ name: String, timeout: TimeInterval = 5) async throws -> Element {
+    func require(_ name: String, timeout: TimeInterval = HostedScreen.patience) async throws -> Element {
         if await wait(timeout: timeout, until: { self.exists(name) }), let element = find(name) { return element }
         throw HostError.neverAppeared(name, onScreen: elements.map { $0.identifier.isEmpty ? $0.label : $0.identifier })
     }
@@ -144,7 +148,7 @@ final class HostedScreen {
     }
 
     /// Polls `condition` until it holds or `timeout` passes.
-    func wait(timeout: TimeInterval = 5, until condition: () -> Bool) async -> Bool {
+    func wait(timeout: TimeInterval = HostedScreen.patience, until condition: () -> Bool) async -> Bool {
         let deadline = Date().addingTimeInterval(timeout)
         while !condition() {
             guard Date() < deadline else { return false }
@@ -186,6 +190,7 @@ final class HostedScreen {
     }
 
     private static func collect(from node: NSObject, into found: inout [Element]) {
+        if node.accessibilityElementsHidden { return }
         if let view = node as? UIView, view.isHidden || view.alpha == 0 { return }
         if node.isAccessibilityElement {
             found.append(Element(

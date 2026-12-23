@@ -3,20 +3,30 @@ import SwiftUI
 /// The approved loading motif: two question cards trading places. It runs only
 /// while its host shows it, and holds the resting stack under Reduce Motion.
 struct CardShuffleView: View {
-    let size: CardShuffleMotion.Size
-    /// What VoiceOver says. Leave it out where the host already names the wait.
-    var label: String?
+    private let size: CardShuffleMotion.Size
+    private let label: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
     @ScaledMetric(relativeTo: .body) private var miniSide: CGFloat = 20
-    @State private var started = Date()
+    @State private var started: Date
+
+    /// - Parameters:
+    ///   - label: What VoiceOver says. Leave it out where the host already
+    ///     names the wait.
+    ///   - started: When the loop began, for a test that needs a later frame.
+    init(size: CardShuffleMotion.Size, label: String? = nil, started: Date = Date()) {
+        self.size = size
+        self.label = label
+        _started = State(initialValue: started)
+    }
 
     var body: some View {
         Group {
             if reduceMotion {
                 CardShuffleFrameView(size: size, milliseconds: 0)
             } else {
-                TimelineView(.animation) { context in
+                TimelineView(.animation(paused: scenePhase == .background)) { context in
                     CardShuffleFrameView(
                         size: size,
                         milliseconds: context.date.timeIntervalSince(started) * 1000
@@ -103,7 +113,7 @@ struct CardShuffleFrameView: View {
             with: .color(isFront ? QuizzlerTheme.primaryCyan : QuizzlerTheme.border),
             lineWidth: 1
         )
-        card.fill(outline, with: .color(QuizzlerTheme.elevatedCard.opacity(dim)))
+        if dim > 0 { card.fill(outline, with: .color(QuizzlerTheme.elevatedCard.opacity(dim))) }
     }
 
     private func drawMini(in card: GraphicsContext, dim: CGFloat) {
@@ -114,6 +124,7 @@ struct CardShuffleFrameView: View {
         card.stroke(Self.miniGlyph, with: ink, style: line)
         card.fill(Path(ellipseIn: CGRect(x: -1.5, y: 3.1, width: 0.6, height: 0.6)), with: ink)
 
+        guard dim > 0 else { return }
         // One layer, so the overlay's fill and stroke do not add up twice.
         var overlay = card
         overlay.opacity = dim

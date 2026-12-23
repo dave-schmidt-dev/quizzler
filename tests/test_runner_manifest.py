@@ -155,9 +155,11 @@ class RunnerManifestTests(unittest.TestCase):
             "QuizzleriOSUITests/ColdLaunchStingUITests",
             "QuizzleriOSUITests/CurriculumLabUITests",
             "QuizzleriOSUITests/StudyPreferencesUITests",
-            "QuizzleriOSUITests/InfoPopoverUITests",
         ):
             self.assertIn(f"    {target}", ui)
+        suites = "\n".join(path.read_text(encoding="utf-8") for path in (ROOT / "app" / "QuizzleriOSUITests").glob("*.swift"))
+        for name in re.findall(r"QuizzleriOSUITests/(\w+)", ui):
+            self.assertRegex(suites, rf"class {name}\b", f"the gate selects a suite that does not exist: {name}")
         for target in ("QuizzlerKitTests", "QuizzleriOSTests", "QuizzlerSnapshotTests"):
             self.assertNotIn(f"    {target}", ui)
         self.assertNotIn("CloudKitDevelopmentProbeTests", ui)

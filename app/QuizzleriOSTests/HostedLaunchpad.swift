@@ -12,14 +12,17 @@ final class HostedLaunchpad {
 
     /// - Parameters:
     ///   - extraCourses: Course ids installed beside the synthetic one.
+    ///   - dueQuestions: Questions answered long enough ago to be due again.
     ///   - cloudStatus: Scripts the sync outcome; `nil` keeps progress local.
     ///   - defaultSessionLength: The Settings default, as Settings stores it.
     init(
         questionCount: Int = 45,
         extraCourses: [String] = [],
+        dueQuestions: Int = 0,
         cloudStatus: UITestFixture.CloudStatusScript? = nil,
         defaultSessionLength: Int? = nil,
-        size: CGSize = CGSize(width: 393, height: 852)
+        size: CGSize = CGSize(width: 393, height: 852),
+        contentSize: UIContentSizeCategory = .large
     ) async throws {
         Self.resetPreferences()
         if let defaultSessionLength {
@@ -29,6 +32,17 @@ final class HostedLaunchpad {
             .appendingPathComponent("hosted-launchpad-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let store = LocalProgressStore(fileURL: directory.appendingPathComponent("progress.json"))
+        if dueQuestions > 0 {
+            let longAgo = Date(timeIntervalSinceNow: -60 * 86_400)
+            let answers = (0..<dueQuestions).map {
+                SessionAnswer(
+                    courseID: SyntheticStudyPack.courseID, packID: SyntheticStudyPack.packID,
+                    questionID: SyntheticStudyPack.questionID($0), correct: true, answeredAt: longAgo
+                )
+            }
+            _ = try await ProgressRepository(actorID: "hosted-test", store: store)
+                .save(SessionDetail(completedAt: longAgo, answers: answers), now: longAgo)
+        }
         let repository: any LaunchpadProgressRepository = if let cloudStatus {
             CloudStatusFixtureProgressRepository(actorID: "hosted-test", store: store, script: cloudStatus)
         } else {
@@ -44,7 +58,8 @@ final class HostedLaunchpad {
                 ),
                 sessionStore: ActiveSessionStore(fileURL: directory.appendingPathComponent("session.json"))
             ),
-            size: size
+            size: size,
+            contentSize: contentSize
         )
         try await screen.require("today-hero-start")
     }

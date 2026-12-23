@@ -703,8 +703,7 @@ run_ui_phase() {
     QuizzleriOSUITests/AccessibilityUITests \
     QuizzleriOSUITests/ColdLaunchStingUITests \
     QuizzleriOSUITests/CurriculumLabUITests \
-    QuizzleriOSUITests/StudyPreferencesUITests \
-    QuizzleriOSUITests/InfoPopoverUITests
+    QuizzleriOSUITests/StudyPreferencesUITests
 }
 
 # Every gate step as a verify-once leg (see app/test-gate-legs.sh); the ids match

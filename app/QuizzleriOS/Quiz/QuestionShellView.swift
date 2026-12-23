@@ -207,7 +207,7 @@ struct QuestionShellView: View {
                 reportPresented = true
             } label: {
                 MotifIcon(glyph: .report)
-                    .frame(width: QuizzlerTheme.minimumTouchTarget, height: QuizzlerTheme.minimumTouchTarget)
+                    .frame(minWidth: QuizzlerTheme.minimumTouchTarget, minHeight: QuizzlerTheme.minimumTouchTarget)
             }
             .accessibilityLabel("Report")
             .accessibilityValue("Question ID \(studyQuestion.qid)")

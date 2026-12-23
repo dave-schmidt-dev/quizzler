@@ -33,8 +33,17 @@ final class HostedLaunchpadTests: XCTestCase {
         try await screen.tap("today-hero-start")
         try await launchpad.answer(correctly: false)
         try await screen.tap("session-end")
+        // Read at once: the count must not dip while the answer is being saved.
         let retry = try await screen.require("today-retry-missed")
         XCTAssertEqual(retry.value, "Next session: 1 of 1 missed questions")
+    }
+
+    func testReportButtonGrowsWithItsIcon() async throws {
+        launchpad = try await HostedLaunchpad(contentSize: .accessibilityExtraExtraExtraLarge)
+        try await screen.tap("today-hero-start")
+        let report = try await screen.require("question-report")
+        XCTAssertGreaterThan(report.frame.height, 44, "the icon outgrew its button")
+        XCTAssertTrue(screen.bounds.contains(report.frame))
     }
 
     func testCloudSyncSucceedingReportsProgressSynced() async throws {
@@ -134,7 +143,9 @@ final class HostedLaunchpadTests: XCTestCase {
         }
 
         try await launchpad.answer(correctly: false)
-        XCTAssertEqual(screen.find("question-verdict")?.label, "Incorrect")
+        let verdict = try await screen.require("question-verdict")
+        XCTAssertEqual(verdict.label, "Incorrect")
+        XCTAssertTrue(screen.bounds.contains(verdict.frame), "the verdict needs a scroll")
         XCTAssertEqual(screen.find("question-choice-0")?.value, "Not selected, correct")
         XCTAssertEqual(screen.find("question-choice-1")?.value, "Selected, your answer")
         XCTAssertTrue(screen.exists("question-leitner-pie"))

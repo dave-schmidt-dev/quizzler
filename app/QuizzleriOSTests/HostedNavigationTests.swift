@@ -48,6 +48,9 @@ final class HostedNavigationTests: XCTestCase {
         XCTAssertTrue(landed, "Your courses needs exactly one Back to Today control on screen")
         let heading = try await screen.require("courses-heading")
         XCTAssertEqual(heading.label, "Your courses")
+        XCTAssertEqual(
+            screen.elements.filter { $0.label == "Your courses" }.count, 1, "a system navigation bar repeats the title"
+        )
         try await assertTouchTarget("courses-back-to-today")
         try await assertShareTopRow("courses-back-to-today", "global-progress-status")
         let back = try await screen.require("courses-back-to-today")
@@ -134,6 +137,12 @@ final class HostedNavigationTests: XCTestCase {
         XCTAssertGreaterThan(moved, 0, "the question fits, so this proves nothing about scrolling")
         try await screen.tap("question-skip")
         try await assertQuestionStartsBelowHeader(number: 2)
+
+        try await launchpad.answer()
+        let feedbackMoved = await screen.scroll()
+        XCTAssertGreaterThan(feedbackMoved, 0, "feedback fits, so this proves nothing about scrolling")
+        try await screen.tap("Next question")
+        try await assertQuestionStartsBelowHeader(number: 3)
     }
 
     private func assertQuestionStartsBelowHeader(number: Int) async throws {
