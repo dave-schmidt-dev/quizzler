@@ -146,6 +146,7 @@ targets:
       - QuizzleriOSTests/HostedNavigationTests.swift
       - QuizzleriOSTests/HostedPreferencesTests.swift
       - QuizzleriOSTests/LoadingHostTests.swift
+      - QuizzleriOSTests/UnsavedAnswerTests.swift
     dependencies:
       - target: QuizzleriOS
     settings:

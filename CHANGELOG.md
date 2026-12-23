@@ -55,6 +55,7 @@ Noteworthy user-facing changes are recorded here. This project follows [Keep a C
 
 ### Fixed
 
+- Totals and the missed-question count no longer drop for a moment while an answer is being saved.
 - A second device joining an iCloud account no longer re-sends operations the server already holds on every sync pass, which could stall sync once the account had 250 or more recent operations.
 - Saving progress on a device that already holds the maximum number of retained sync operations no longer writes a checkpoint the app cannot load on the next launch; the oldest already-acknowledged operation is dropped instead.
 - iCloud progress sync no longer gets stuck in a permanent rebase loop about a month after first use, when the server prunes old operations that this device still holds as acknowledged.

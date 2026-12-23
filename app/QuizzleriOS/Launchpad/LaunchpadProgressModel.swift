@@ -309,8 +309,13 @@ final class LaunchpadProgressModel: ObservableObject {
                     drainPendingMaximumLevelChange()
                     return
                 }
+                // Read first, then swap both in one step: an answer must never
+                // be missing from the unsaved list and saved progress at once.
+                // It is already saved, so a failed read must not requeue it.
+                let readback = try? await repository.snapshot()
                 unsavedAnswers.removeFirst(batch.count)
-                apply(try await repository.snapshot())
+                guard let readback else { throw ProgressRepositoryError.failed("saved progress could not be read back") }
+                apply(readback)
                 saveIsInFlight = false
                 if !unsavedAnswers.isEmpty {
                     persistNextBatch()

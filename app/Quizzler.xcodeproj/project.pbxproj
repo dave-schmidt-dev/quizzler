@@ -51,6 +51,7 @@
 		464CBDCC8C7FF3CFFE4899A4 /* QuizzlerKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = CC226E9E5B8316602B2E2CDE /* QuizzlerKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		4667A3DB8FA5A4A4B84BC6FC /* StudyPreviewFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FE93DCA36211298028480C7 /* StudyPreviewFixture.swift */; };
 		46FD1741F82E1CE0DC4541F5 /* ActiveSessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87D9401BE6CC2FD9935A107D /* ActiveSessionStore.swift */; };
+		4B58140B138CD659BAAF254C /* UnsavedAnswerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 354F7211AE0EC26D3231B5C3 /* UnsavedAnswerTests.swift */; };
 		4C9ED96A91C6BF6E02992266 /* ProgressRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE7A6BA2A1A6B3771FA08D0 /* ProgressRepository.swift */; };
 		4DA6F74471F405B7EDE90FBE /* SyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B96269328A4C96970696F76 /* SyncStatus.swift */; };
 		53660E4C4094A562D32B2DAA /* HostedFixtureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D75AF0DCA19AF3013198049 /* HostedFixtureTests.swift */; };
@@ -232,6 +233,7 @@
 		32B93199CF78AEEC487CF6E3 /* LaunchpadView+SessionPersistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LaunchpadView+SessionPersistence.swift"; sourceTree = "<group>"; };
 		331D6CA3DBB6E21C3053F2BB /* MotifIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MotifIcon.swift; sourceTree = "<group>"; };
 		33B5F2C363553C5EF4850F0A /* CloudProgressRecoveryPersistenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudProgressRecoveryPersistenceTests.swift; sourceTree = "<group>"; };
+		354F7211AE0EC26D3231B5C3 /* UnsavedAnswerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnsavedAnswerTests.swift; sourceTree = "<group>"; };
 		3639C88056C5E94BE9DF1F97 /* PartialInstallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PartialInstallTests.swift; sourceTree = "<group>"; };
 		3746392F12B34DB0251483EC /* CloudProgressRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudProgressRepositoryTests.swift; sourceTree = "<group>"; };
 		40E5E1C542E3B77CE015A970 /* ZeroDeltaSting */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ZeroDeltaSting; path = vendor/ZeroDeltaSting; sourceTree = SOURCE_ROOT; };
@@ -623,6 +625,7 @@
 				B2A38D0A0468FBABB992976C /* SessionCommandsTests.swift */,
 				6738507638A66DE91B76EE9D /* StudyCatalogTests.swift */,
 				5CD496292EEA6A3B849E05FF /* StudyPreferenceFixtureTests.swift */,
+				354F7211AE0EC26D3231B5C3 /* UnsavedAnswerTests.swift */,
 			);
 			path = QuizzleriOSTests;
 			sourceTree = "<group>";
@@ -976,6 +979,7 @@
 				88FCB715EF010A01849895D0 /* SessionCommandsTests.swift in Sources */,
 				6B205EEFF427665BDE86EC3D /* StudyCatalogTests.swift in Sources */,
 				5F92A32A93DBA62DF5FC3489 /* StudyPreferenceFixtureTests.swift in Sources */,
+				4B58140B138CD659BAAF254C /* UnsavedAnswerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
